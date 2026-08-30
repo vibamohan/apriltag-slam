@@ -1,0 +1,182 @@
+<?xml version="1.0"?>
+<sdf version="1.10">
+  <world name="static_world">
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+    <light name="sun" type="directional">
+      <pose>0 0 8 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <direction>-0.3 -0.4 -1</direction>
+    </light>
+    <model name="warehouse">
+      <static>true</static>
+      <link name="structure">
+        <collision name="floor">
+          <geometry>
+            <box>
+              <size>16 12 0.1</size>
+            </box>
+          </geometry>
+          <pose>0 0 -0.05 0 0 0</pose>
+        </collision>
+        <visual name="floor">
+          <geometry>
+            <box>
+              <size>16 12 0.1</size>
+            </box>
+          </geometry>
+          <pose>0 0 -0.05 0 0 0</pose>
+          <material>
+            <diffuse>0.55 0.55 0.55 1</diffuse>
+          </material>
+        </visual>
+        <collision name="north">
+          <geometry>
+            <box>
+              <size>16 0.15 2.5</size>
+            </box>
+          </geometry>
+          <pose>0 6 1.25 0 0 0</pose>
+        </collision>
+        <visual name="north_v">
+          <geometry>
+            <box>
+              <size>16 0.15 2.5</size>
+            </box>
+          </geometry>
+          <pose>0 6 1.25 0 0 0</pose>
+        </visual>
+        <collision name="south">
+          <geometry>
+            <box>
+              <size>16 0.15 2.5</size>
+            </box>
+          </geometry>
+          <pose>0 -6 1.25 0 0 0</pose>
+        </collision>
+        <visual name="south_v">
+          <geometry>
+            <box>
+              <size>16 0.15 2.5</size>
+            </box>
+          </geometry>
+          <pose>0 -6 1.25 0 0 0</pose>
+        </visual>
+        <collision name="east">
+          <geometry>
+            <box>
+              <size>0.15 12 2.5</size>
+            </box>
+          </geometry>
+          <pose>8 0 1.25 0 0 0</pose>
+        </collision>
+        <visual name="east_v">
+          <geometry>
+            <box>
+              <size>0.15 12 2.5</size>
+            </box>
+          </geometry>
+          <pose>8 0 1.25 0 0 0</pose>
+        </visual>
+        <collision name="west">
+          <geometry>
+            <box>
+              <size>0.15 12 2.5</size>
+            </box>
+          </geometry>
+          <pose>-8 0 1.25 0 0 0</pose>
+        </collision>
+        <visual name="west_v">
+          <geometry>
+            <box>
+              <size>0.15 12 2.5</size>
+            </box>
+          </geometry>
+          <pose>-8 0 1.25 0 0 0</pose>
+        </visual>
+        <collision name="shelf1">
+          <geometry>
+            <box>
+              <size>3 0.8 1.6</size>
+            </box>
+          </geometry>
+          <pose>-2 1.5 0.8 0 0 0</pose>
+        </collision>
+        <visual name="shelf1_v">
+          <geometry>
+            <box>
+              <size>3 0.8 1.6</size>
+            </box>
+          </geometry>
+          <pose>-2 1.5 0.8 0 0 0</pose>
+          <material>
+            <diffuse>0.25 0.3 0.35 1</diffuse>
+          </material>
+        </visual>
+        <collision name="shelf2">
+          <geometry>
+            <box>
+              <size>3 0.8 1.6</size>
+            </box>
+          </geometry>
+          <pose>3 -1.5 0.8 0 0 0</pose>
+        </collision>
+        <visual name="shelf2_v">
+          <geometry>
+            <box>
+              <size>3 0.8 1.6</size>
+            </box>
+          </geometry>
+          <pose>3 -1.5 0.8 0 0 0</pose>
+        </visual>
+      </link>
+    </model>
+    <model name="occluder">
+      <static>true</static>
+      <pose>0 0 -5 0 0 0</pose>
+      <link name="panel">
+        <collision name="collision"><geometry><box><size>0.5 0.05 0.5</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.5 0.05 0.5</size></box></geometry><material><diffuse>0.2 0.2 0.2 1</diffuse></material></visual>
+      </link>
+    </model>
+    <include>
+      <uri>model://Apriltag36_11_00000</uri>
+      <name>tag_0</name>
+      <pose>1.57 2.32 1.0 1.5708 0 -0.594</pose>
+    </include>
+    <include>
+      <uri>model://Apriltag36_11_00001</uri>
+      <name>tag_1</name>
+      <pose>2.1 2.8 1.1 1.5708 0 -0.594</pose>
+    </include>
+    <include>
+      <uri>model://Apriltag36_11_00002</uri>
+      <name>tag_2</name>
+      <pose>2.7 3.3 1.2 1.5708 0 -0.594</pose>
+    </include>
+    <include>
+      <uri>model://Apriltag36_11_00003</uri>
+      <name>tag_3</name>
+      <pose>7.9 -3 1.2 1.5708 0 -1.5708</pose>
+    </include>
+    <include>
+      <uri>model://Apriltag36_11_00004</uri>
+      <name>tag_4</name>
+      <pose>-7.9 1 1.2 1.5708 0 1.5708</pose>
+    </include>
+    <include>
+      <uri>model://Apriltag36_11_00005</uri>
+      <name>tag_5</name>
+      <pose>-7.9 -4 1.2 1.5708 0 1.5708</pose>
+    </include>
+  </world>
+</sdf>

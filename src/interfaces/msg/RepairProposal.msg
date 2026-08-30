@@ -1,0 +1,19 @@
+# Request to create a new pose epoch for one moved landmark.
+uint32 schema_version
+string run_id
+string proposal_id
+int32 landmark_id
+uint32 proposed_epoch
+string region_policy
+string repair_strategy
+geometry_msgs/Pose old_pose
+geometry_msgs/Pose proposed_pose
+string[] observation_ids
+uint64[] affected_factor_ids
+uint64[] adjustable_robot_pose_indices
+int32[] anchor_landmark_ids
+geometry_msgs/Pose[] anchor_landmark_reference_poses
+uint32 anchor_supported_viewpoint_count
+uint64 source_snapshot_id
+uint64 source_map_version
+builtin_interfaces/Time timestamp

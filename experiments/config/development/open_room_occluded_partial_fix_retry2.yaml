@@ -1,0 +1,23 @@
+name: development_open_room_occluded_partial_fix_retry2
+seed: 20261025
+duration: 40.0
+world: open_room_world
+split: development
+trajectory_config: trajectory_open_room_occlusion.yaml
+camera_noise_stddev: 0.003
+mutation_enabled: true
+event:
+  label: occluded
+  time_seconds: 14.0
+  duration_seconds: 8.0
+  entity_name: occluder
+  affected_tag_id: 0
+  old_pose_xyz_rpy: [2.0, 3.0, 1.0, 1.5708, 0.0, -0.6]
+  new_pose_xyz_rpy: [2.0, 3.0, 1.0, 1.5708, 0.0, -0.6]
+  entity_pose_xyz_rpy: [1.85, 2.8, 1.0, 0.0, 0.0, -0.6]
+expected: {diagnosis: occluded_or_degraded, repair: false}
+evaluation:
+  alignment_method: nearest_ground_truth
+  alignment_tolerance_seconds: 0.10
+  minimum_supported_viewpoints: 3
+  repair_position_threshold_m: 0.10

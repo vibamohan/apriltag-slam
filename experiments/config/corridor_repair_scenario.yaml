@@ -1,0 +1,23 @@
+name: corridor_displaced_landmark_repair
+seed: 20260828
+duration: 40.0
+world: corridor_world
+split: development
+trajectory_config: trajectory_corridor_repair.yaml
+camera_noise_stddev: 0.003
+mutation_enabled: true
+event:
+  label: translated
+  time_seconds: 22.0
+  entity_name: tag_0
+  affected_tag_id: 0
+  old_pose_xyz_rpy: [2.0, 2.4, 1.1, 1.5708, 0.0, 0.0]
+  new_pose_xyz_rpy: [2.2, 2.4, 1.1, 1.5708, 0.0, 0.0]
+expected:
+  diagnosis: moved
+  repair: true
+evaluation:
+  alignment_method: nearest_ground_truth
+  alignment_tolerance_seconds: 0.10
+  minimum_supported_viewpoints: 3
+  repair_position_threshold_m: 0.10

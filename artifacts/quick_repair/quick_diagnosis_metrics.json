@@ -1,0 +1,852 @@
+{
+  "ablations": {
+    "proposed": {
+      "absolute_accuracy_nonworsening_rate": null,
+      "accuracy": 0.9166666666666666,
+      "ate_rmse": null,
+      "boundary_error_increase_mean": null,
+      "brier_score": 0.09798468587901567,
+      "commit_trial_rate": null,
+      "confusion_matrix": {
+        "healthy->healthy": 44,
+        "healthy->occluded_or_degraded": 4
+      },
+      "detection_latency_seconds_mean": null,
+      "detection_latency_seconds_median": null,
+      "detection_revisits_median": null,
+      "event_coverage_rate": 0.0,
+      "event_coverage_supported_count": 0,
+      "event_coverage_trial_count": 1,
+      "expected_calibration_error": 0.04750011644589807,
+      "false_moved_alarms_per_simulated_hour": 0.0,
+      "false_repair_rate": null,
+      "held_out_pixel_rmse_after_mean": null,
+      "held_out_pixel_rmse_before_mean": null,
+      "held_out_relative_reduction_mean": null,
+      "local_to_global_error_gap_mean": null,
+      "local_to_global_error_ratio_mean": null,
+      "local_to_global_runtime_ratio_mean": null,
+      "localized_factor_count_mean": null,
+      "localized_graph_fraction_mean": null,
+      "macro_f1": 0.4782608695652174,
+      "moved_average_precision": null,
+      "moved_recall": null,
+      "moved_repair_success_rate": null,
+      "nees_mean": null,
+      "negative_log_likelihood": 0.14338960612965423,
+      "nis_mean": null,
+      "optimization_duration_seconds_mean": null,
+      "orientation_rmse": null,
+      "per_class": {
+        "healthy": {
+          "f1": 0.9565217391304348,
+          "precision": 1.0,
+          "recall": 0.9166666666666666,
+          "support": 48
+        },
+        "occluded_or_degraded": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": null,
+          "support": 0
+        }
+      },
+      "per_class_event_detection": {},
+      "position_error_after_max": null,
+      "position_error_after_mean": null,
+      "positive_recovery_rate": null,
+      "proposal_trial_rate": null,
+      "rejection_trial_rate": null,
+      "reliability_bins": [
+        {
+          "accuracy": null,
+          "count": 0,
+          "lower": 0.0,
+          "mean_confidence": null,
+          "upper": 0.1
+        },
+        {
+          "accuracy": null,
+          "count": 0,
+          "lower": 0.1,
+          "mean_confidence": null,
+          "upper": 0.2
+        },
+        {
+          "accuracy": null,
+          "count": 0,
+          "lower": 0.2,
+          "mean_confidence": null,
+          "upper": 0.3
+        },
+        {
+          "accuracy": null,
+          "count": 0,
+          "lower": 0.3,
+          "mean_confidence": null,
+          "upper": 0.4
+        },
+        {
+          "accuracy": null,
+          "count": 0,
+          "lower": 0.4,
+          "mean_confidence": null,
+          "upper": 0.5
+        },
+        {
+          "accuracy": 0.6666666666666666,
+          "count": 3,
+          "lower": 0.5,
+          "mean_confidence": 0.5386691506440303,
+          "upper": 0.6
+        },
+        {
+          "accuracy": 0.3333333333333333,
+          "count": 3,
+          "lower": 0.6,
+          "mean_confidence": 0.6575246984993864,
+          "upper": 0.7
+        },
+        {
+          "accuracy": 0.0,
+          "count": 1,
+          "lower": 0.7,
+          "mean_confidence": 0.7133222590272853,
+          "upper": 0.8
+        },
+        {
+          "accuracy": null,
+          "count": 0,
+          "lower": 0.8,
+          "mean_confidence": null,
+          "upper": 0.9
+        },
+        {
+          "accuracy": 1.0,
+          "count": 41,
+          "lower": 0.9,
+          "mean_confidence": 0.9948752027607377,
+          "upper": 1.0
+        }
+      ],
+      "repair_trial_count": 0,
+      "rotation_rmse": 0.9637731045657861,
+      "rpe_rotation_rmse": null,
+      "rpe_translation_rmse": null,
+      "sample_count": 48,
+      "static_control_drift_p95": null,
+      "translation_rmse": 4.0462053624164085,
+      "unaffected_state_drift_p95": null,
+      "unaffected_state_drift_rmse": null
+    }
+  },
+  "absolute_accuracy_nonworsening_rate": null,
+  "accuracy": 0.9166666666666666,
+  "ate_rmse": null,
+  "boundary_error_increase_mean": null,
+  "brier_score": 0.09798468587901567,
+  "commit_trial_rate": null,
+  "confidence_intervals": {},
+  "confusion_matrix": {
+    "healthy->healthy": 44,
+    "healthy->occluded_or_degraded": 4
+  },
+  "detection_latency_seconds_mean": null,
+  "detection_latency_seconds_median": null,
+  "detection_revisits_median": null,
+  "event_coverage_rate": 0.0,
+  "event_coverage_supported_count": 0,
+  "event_coverage_trial_count": 1,
+  "expected_calibration_error": 0.04750011644589807,
+  "false_moved_alarms_per_simulated_hour": 0.0,
+  "false_repair_rate": null,
+  "headline_method": {
+    "ablation": "proposed",
+    "region_policy": "connected_poses",
+    "repair_strategy": "new_landmark_epoch"
+  },
+  "held_out_pixel_rmse_after_mean": null,
+  "held_out_pixel_rmse_before_mean": null,
+  "held_out_relative_reduction_mean": null,
+  "local_to_global_error_gap_mean": null,
+  "local_to_global_error_ratio_mean": null,
+  "local_to_global_runtime_ratio_mean": null,
+  "localized_factor_count_mean": null,
+  "localized_graph_fraction_mean": null,
+  "macro_f1": 0.4782608695652174,
+  "moved_average_precision": null,
+  "moved_recall": null,
+  "moved_repair_success_rate": null,
+  "nees_mean": null,
+  "negative_log_likelihood": 0.14338960612965423,
+  "nis_mean": null,
+  "optimization_duration_seconds_mean": null,
+  "orientation_rmse": null,
+  "paired_ablation_comparisons": {},
+  "paired_repair_comparisons": {},
+  "per_class": {
+    "healthy": {
+      "f1": 0.9565217391304348,
+      "precision": 1.0,
+      "recall": 0.9166666666666666,
+      "support": 48
+    },
+    "occluded_or_degraded": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "support": 0
+    }
+  },
+  "per_class_event_detection": {},
+  "per_condition": {
+    "static_displaced_landmark_repair": {
+      "absolute_accuracy_nonworsening_rate": null,
+      "accuracy": 0.9166666666666666,
+      "ate_rmse": null,
+      "boundary_error_increase_mean": null,
+      "brier_score": 0.09798468587901567,
+      "commit_trial_rate": null,
+      "confusion_matrix": {
+        "healthy->healthy": 44,
+        "healthy->occluded_or_degraded": 4
+      },
+      "detection_latency_seconds_mean": null,
+      "detection_latency_seconds_median": null,
+      "detection_revisits_median": null,
+      "event_coverage_rate": 0.0,
+      "event_coverage_supported_count": 0,
+      "event_coverage_trial_count": 1,
+      "expected_calibration_error": 0.04750011644589807,
+      "false_moved_alarms_per_simulated_hour": 0.0,
+      "false_repair_rate": null,
+      "held_out_pixel_rmse_after_mean": null,
+      "held_out_pixel_rmse_before_mean": null,
+      "held_out_relative_reduction_mean": null,
+      "local_to_global_error_gap_mean": null,
+      "local_to_global_error_ratio_mean": null,
+      "local_to_global_runtime_ratio_mean": null,
+      "localized_factor_count_mean": null,
+      "localized_graph_fraction_mean": null,
+      "macro_f1": 0.4782608695652174,
+      "moved_average_precision": null,
+      "moved_recall": null,
+      "moved_repair_success_rate": null,
+      "nees_mean": null,
+      "negative_log_likelihood": 0.14338960612965423,
+      "nis_mean": null,
+      "optimization_duration_seconds_mean": null,
+      "orientation_rmse": null,
+      "per_class": {
+        "healthy": {
+          "f1": 0.9565217391304348,
+          "precision": 1.0,
+          "recall": 0.9166666666666666,
+          "support": 48
+        },
+        "occluded_or_degraded": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": null,
+          "support": 0
+        }
+      },
+      "per_class_event_detection": {},
+      "position_error_after_max": null,
+      "position_error_after_mean": null,
+      "positive_recovery_rate": null,
+      "proposal_trial_rate": null,
+      "rejection_trial_rate": null,
+      "reliability_bins": [
+        {
+          "accuracy": null,
+          "count": 0,
+          "lower": 0.0,
+          "mean_confidence": null,
+          "upper": 0.1
+        },
+        {
+          "accuracy": null,
+          "count": 0,
+          "lower": 0.1,
+          "mean_confidence": null,
+          "upper": 0.2
+        },
+        {
+          "accuracy": null,
+          "count": 0,
+          "lower": 0.2,
+          "mean_confidence": null,
+          "upper": 0.3
+        },
+        {
+          "accuracy": null,
+          "count": 0,
+          "lower": 0.3,
+          "mean_confidence": null,
+          "upper": 0.4
+        },
+        {
+          "accuracy": null,
+          "count": 0,
+          "lower": 0.4,
+          "mean_confidence": null,
+          "upper": 0.5
+        },
+        {
+          "accuracy": 0.6666666666666666,
+          "count": 3,
+          "lower": 0.5,
+          "mean_confidence": 0.5386691506440303,
+          "upper": 0.6
+        },
+        {
+          "accuracy": 0.3333333333333333,
+          "count": 3,
+          "lower": 0.6,
+          "mean_confidence": 0.6575246984993864,
+          "upper": 0.7
+        },
+        {
+          "accuracy": 0.0,
+          "count": 1,
+          "lower": 0.7,
+          "mean_confidence": 0.7133222590272853,
+          "upper": 0.8
+        },
+        {
+          "accuracy": null,
+          "count": 0,
+          "lower": 0.8,
+          "mean_confidence": null,
+          "upper": 0.9
+        },
+        {
+          "accuracy": 1.0,
+          "count": 41,
+          "lower": 0.9,
+          "mean_confidence": 0.9948752027607377,
+          "upper": 1.0
+        }
+      ],
+      "repair_trial_count": 0,
+      "rotation_rmse": 0.9637731045657861,
+      "rpe_rotation_rmse": null,
+      "rpe_translation_rmse": null,
+      "sample_count": 48,
+      "static_control_drift_p95": null,
+      "translation_rmse": 4.0462053624164085,
+      "unaffected_state_drift_p95": null,
+      "unaffected_state_drift_rmse": null
+    }
+  },
+  "per_world": {
+    "static_world": {
+      "absolute_accuracy_nonworsening_rate": null,
+      "accuracy": 0.9166666666666666,
+      "ate_rmse": null,
+      "boundary_error_increase_mean": null,
+      "brier_score": 0.09798468587901567,
+      "commit_trial_rate": null,
+      "confusion_matrix": {
+        "healthy->healthy": 44,
+        "healthy->occluded_or_degraded": 4
+      },
+      "detection_latency_seconds_mean": null,
+      "detection_latency_seconds_median": null,
+      "detection_revisits_median": null,
+      "event_coverage_rate": 0.0,
+      "event_coverage_supported_count": 0,
+      "event_coverage_trial_count": 1,
+      "expected_calibration_error": 0.04750011644589807,
+      "false_moved_alarms_per_simulated_hour": 0.0,
+      "false_repair_rate": null,
+      "held_out_pixel_rmse_after_mean": null,
+      "held_out_pixel_rmse_before_mean": null,
+      "held_out_relative_reduction_mean": null,
+      "local_to_global_error_gap_mean": null,
+      "local_to_global_error_ratio_mean": null,
+      "local_to_global_runtime_ratio_mean": null,
+      "localized_factor_count_mean": null,
+      "localized_graph_fraction_mean": null,
+      "macro_f1": 0.4782608695652174,
+      "moved_average_precision": null,
+      "moved_recall": null,
+      "moved_repair_success_rate": null,
+      "nees_mean": null,
+      "negative_log_likelihood": 0.14338960612965423,
+      "nis_mean": null,
+      "optimization_duration_seconds_mean": null,
+      "orientation_rmse": null,
+      "per_class": {
+        "healthy": {
+          "f1": 0.9565217391304348,
+          "precision": 1.0,
+          "recall": 0.9166666666666666,
+          "support": 48
+        },
+        "occluded_or_degraded": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": null,
+          "support": 0
+        }
+      },
+      "per_class_event_detection": {},
+      "position_error_after_max": null,
+      "position_error_after_mean": null,
+      "positive_recovery_rate": null,
+      "proposal_trial_rate": null,
+      "rejection_trial_rate": null,
+      "reliability_bins": [
+        {
+          "accuracy": null,
+          "count": 0,
+          "lower": 0.0,
+          "mean_confidence": null,
+          "upper": 0.1
+        },
+        {
+          "accuracy": null,
+          "count": 0,
+          "lower": 0.1,
+          "mean_confidence": null,
+          "upper": 0.2
+        },
+        {
+          "accuracy": null,
+          "count": 0,
+          "lower": 0.2,
+          "mean_confidence": null,
+          "upper": 0.3
+        },
+        {
+          "accuracy": null,
+          "count": 0,
+          "lower": 0.3,
+          "mean_confidence": null,
+          "upper": 0.4
+        },
+        {
+          "accuracy": null,
+          "count": 0,
+          "lower": 0.4,
+          "mean_confidence": null,
+          "upper": 0.5
+        },
+        {
+          "accuracy": 0.6666666666666666,
+          "count": 3,
+          "lower": 0.5,
+          "mean_confidence": 0.5386691506440303,
+          "upper": 0.6
+        },
+        {
+          "accuracy": 0.3333333333333333,
+          "count": 3,
+          "lower": 0.6,
+          "mean_confidence": 0.6575246984993864,
+          "upper": 0.7
+        },
+        {
+          "accuracy": 0.0,
+          "count": 1,
+          "lower": 0.7,
+          "mean_confidence": 0.7133222590272853,
+          "upper": 0.8
+        },
+        {
+          "accuracy": null,
+          "count": 0,
+          "lower": 0.8,
+          "mean_confidence": null,
+          "upper": 0.9
+        },
+        {
+          "accuracy": 1.0,
+          "count": 41,
+          "lower": 0.9,
+          "mean_confidence": 0.9948752027607377,
+          "upper": 1.0
+        }
+      ],
+      "repair_trial_count": 0,
+      "rotation_rmse": 0.9637731045657861,
+      "rpe_rotation_rmse": null,
+      "rpe_translation_rmse": null,
+      "sample_count": 48,
+      "static_control_drift_p95": null,
+      "translation_rmse": 4.0462053624164085,
+      "unaffected_state_drift_p95": null,
+      "unaffected_state_drift_rmse": null
+    }
+  },
+  "position_error_after_max": null,
+  "position_error_after_mean": null,
+  "positive_recovery_rate": null,
+  "proposal_trial_rate": null,
+  "rejection_trial_rate": null,
+  "reliability_bins": [
+    {
+      "accuracy": null,
+      "count": 0,
+      "lower": 0.0,
+      "mean_confidence": null,
+      "upper": 0.1
+    },
+    {
+      "accuracy": null,
+      "count": 0,
+      "lower": 0.1,
+      "mean_confidence": null,
+      "upper": 0.2
+    },
+    {
+      "accuracy": null,
+      "count": 0,
+      "lower": 0.2,
+      "mean_confidence": null,
+      "upper": 0.3
+    },
+    {
+      "accuracy": null,
+      "count": 0,
+      "lower": 0.3,
+      "mean_confidence": null,
+      "upper": 0.4
+    },
+    {
+      "accuracy": null,
+      "count": 0,
+      "lower": 0.4,
+      "mean_confidence": null,
+      "upper": 0.5
+    },
+    {
+      "accuracy": 0.6666666666666666,
+      "count": 3,
+      "lower": 0.5,
+      "mean_confidence": 0.5386691506440303,
+      "upper": 0.6
+    },
+    {
+      "accuracy": 0.3333333333333333,
+      "count": 3,
+      "lower": 0.6,
+      "mean_confidence": 0.6575246984993864,
+      "upper": 0.7
+    },
+    {
+      "accuracy": 0.0,
+      "count": 1,
+      "lower": 0.7,
+      "mean_confidence": 0.7133222590272853,
+      "upper": 0.8
+    },
+    {
+      "accuracy": null,
+      "count": 0,
+      "lower": 0.8,
+      "mean_confidence": null,
+      "upper": 0.9
+    },
+    {
+      "accuracy": 1.0,
+      "count": 41,
+      "lower": 0.9,
+      "mean_confidence": 0.9948752027607377,
+      "upper": 1.0
+    }
+  ],
+  "repair_region_policies": {
+    "connected_poses": {
+      "absolute_accuracy_nonworsening_rate": null,
+      "accuracy": 0.9166666666666666,
+      "ate_rmse": null,
+      "boundary_error_increase_mean": null,
+      "brier_score": 0.09798468587901567,
+      "commit_trial_rate": null,
+      "confusion_matrix": {
+        "healthy->healthy": 44,
+        "healthy->occluded_or_degraded": 4
+      },
+      "detection_latency_seconds_mean": null,
+      "detection_latency_seconds_median": null,
+      "detection_revisits_median": null,
+      "event_coverage_rate": 0.0,
+      "event_coverage_supported_count": 0,
+      "event_coverage_trial_count": 1,
+      "expected_calibration_error": 0.04750011644589807,
+      "false_moved_alarms_per_simulated_hour": 0.0,
+      "false_repair_rate": null,
+      "held_out_pixel_rmse_after_mean": null,
+      "held_out_pixel_rmse_before_mean": null,
+      "held_out_relative_reduction_mean": null,
+      "local_to_global_error_gap_mean": null,
+      "local_to_global_error_ratio_mean": null,
+      "local_to_global_runtime_ratio_mean": null,
+      "localized_factor_count_mean": null,
+      "localized_graph_fraction_mean": null,
+      "macro_f1": 0.4782608695652174,
+      "moved_average_precision": null,
+      "moved_recall": null,
+      "moved_repair_success_rate": null,
+      "nees_mean": null,
+      "negative_log_likelihood": 0.14338960612965423,
+      "nis_mean": null,
+      "optimization_duration_seconds_mean": null,
+      "orientation_rmse": null,
+      "per_class": {
+        "healthy": {
+          "f1": 0.9565217391304348,
+          "precision": 1.0,
+          "recall": 0.9166666666666666,
+          "support": 48
+        },
+        "occluded_or_degraded": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": null,
+          "support": 0
+        }
+      },
+      "per_class_event_detection": {},
+      "position_error_after_max": null,
+      "position_error_after_mean": null,
+      "positive_recovery_rate": null,
+      "proposal_trial_rate": null,
+      "rejection_trial_rate": null,
+      "reliability_bins": [
+        {
+          "accuracy": null,
+          "count": 0,
+          "lower": 0.0,
+          "mean_confidence": null,
+          "upper": 0.1
+        },
+        {
+          "accuracy": null,
+          "count": 0,
+          "lower": 0.1,
+          "mean_confidence": null,
+          "upper": 0.2
+        },
+        {
+          "accuracy": null,
+          "count": 0,
+          "lower": 0.2,
+          "mean_confidence": null,
+          "upper": 0.3
+        },
+        {
+          "accuracy": null,
+          "count": 0,
+          "lower": 0.3,
+          "mean_confidence": null,
+          "upper": 0.4
+        },
+        {
+          "accuracy": null,
+          "count": 0,
+          "lower": 0.4,
+          "mean_confidence": null,
+          "upper": 0.5
+        },
+        {
+          "accuracy": 0.6666666666666666,
+          "count": 3,
+          "lower": 0.5,
+          "mean_confidence": 0.5386691506440303,
+          "upper": 0.6
+        },
+        {
+          "accuracy": 0.3333333333333333,
+          "count": 3,
+          "lower": 0.6,
+          "mean_confidence": 0.6575246984993864,
+          "upper": 0.7
+        },
+        {
+          "accuracy": 0.0,
+          "count": 1,
+          "lower": 0.7,
+          "mean_confidence": 0.7133222590272853,
+          "upper": 0.8
+        },
+        {
+          "accuracy": null,
+          "count": 0,
+          "lower": 0.8,
+          "mean_confidence": null,
+          "upper": 0.9
+        },
+        {
+          "accuracy": 1.0,
+          "count": 41,
+          "lower": 0.9,
+          "mean_confidence": 0.9948752027607377,
+          "upper": 1.0
+        }
+      ],
+      "repair_trial_count": 0,
+      "rotation_rmse": 0.9637731045657861,
+      "rpe_rotation_rmse": null,
+      "rpe_translation_rmse": null,
+      "sample_count": 48,
+      "static_control_drift_p95": null,
+      "translation_rmse": 4.0462053624164085,
+      "unaffected_state_drift_p95": null,
+      "unaffected_state_drift_rmse": null
+    }
+  },
+  "repair_strategies": {
+    "new_landmark_epoch": {
+      "absolute_accuracy_nonworsening_rate": null,
+      "accuracy": 0.9166666666666666,
+      "ate_rmse": null,
+      "boundary_error_increase_mean": null,
+      "brier_score": 0.09798468587901567,
+      "commit_trial_rate": null,
+      "confusion_matrix": {
+        "healthy->healthy": 44,
+        "healthy->occluded_or_degraded": 4
+      },
+      "detection_latency_seconds_mean": null,
+      "detection_latency_seconds_median": null,
+      "detection_revisits_median": null,
+      "event_coverage_rate": 0.0,
+      "event_coverage_supported_count": 0,
+      "event_coverage_trial_count": 1,
+      "expected_calibration_error": 0.04750011644589807,
+      "false_moved_alarms_per_simulated_hour": 0.0,
+      "false_repair_rate": null,
+      "held_out_pixel_rmse_after_mean": null,
+      "held_out_pixel_rmse_before_mean": null,
+      "held_out_relative_reduction_mean": null,
+      "local_to_global_error_gap_mean": null,
+      "local_to_global_error_ratio_mean": null,
+      "local_to_global_runtime_ratio_mean": null,
+      "localized_factor_count_mean": null,
+      "localized_graph_fraction_mean": null,
+      "macro_f1": 0.4782608695652174,
+      "moved_average_precision": null,
+      "moved_recall": null,
+      "moved_repair_success_rate": null,
+      "nees_mean": null,
+      "negative_log_likelihood": 0.14338960612965423,
+      "nis_mean": null,
+      "optimization_duration_seconds_mean": null,
+      "orientation_rmse": null,
+      "per_class": {
+        "healthy": {
+          "f1": 0.9565217391304348,
+          "precision": 1.0,
+          "recall": 0.9166666666666666,
+          "support": 48
+        },
+        "occluded_or_degraded": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": null,
+          "support": 0
+        }
+      },
+      "per_class_event_detection": {},
+      "position_error_after_max": null,
+      "position_error_after_mean": null,
+      "positive_recovery_rate": null,
+      "proposal_trial_rate": null,
+      "rejection_trial_rate": null,
+      "reliability_bins": [
+        {
+          "accuracy": null,
+          "count": 0,
+          "lower": 0.0,
+          "mean_confidence": null,
+          "upper": 0.1
+        },
+        {
+          "accuracy": null,
+          "count": 0,
+          "lower": 0.1,
+          "mean_confidence": null,
+          "upper": 0.2
+        },
+        {
+          "accuracy": null,
+          "count": 0,
+          "lower": 0.2,
+          "mean_confidence": null,
+          "upper": 0.3
+        },
+        {
+          "accuracy": null,
+          "count": 0,
+          "lower": 0.3,
+          "mean_confidence": null,
+          "upper": 0.4
+        },
+        {
+          "accuracy": null,
+          "count": 0,
+          "lower": 0.4,
+          "mean_confidence": null,
+          "upper": 0.5
+        },
+        {
+          "accuracy": 0.6666666666666666,
+          "count": 3,
+          "lower": 0.5,
+          "mean_confidence": 0.5386691506440303,
+          "upper": 0.6
+        },
+        {
+          "accuracy": 0.3333333333333333,
+          "count": 3,
+          "lower": 0.6,
+          "mean_confidence": 0.6575246984993864,
+          "upper": 0.7
+        },
+        {
+          "accuracy": 0.0,
+          "count": 1,
+          "lower": 0.7,
+          "mean_confidence": 0.7133222590272853,
+          "upper": 0.8
+        },
+        {
+          "accuracy": null,
+          "count": 0,
+          "lower": 0.8,
+          "mean_confidence": null,
+          "upper": 0.9
+        },
+        {
+          "accuracy": 1.0,
+          "count": 41,
+          "lower": 0.9,
+          "mean_confidence": 0.9948752027607377,
+          "upper": 1.0
+        }
+      ],
+      "repair_trial_count": 0,
+      "rotation_rmse": 0.9637731045657861,
+      "rpe_rotation_rmse": null,
+      "rpe_translation_rmse": null,
+      "sample_count": 48,
+      "static_control_drift_p95": null,
+      "translation_rmse": 4.0462053624164085,
+      "unaffected_state_drift_p95": null,
+      "unaffected_state_drift_rmse": null
+    }
+  },
+  "repair_trial_count": 0,
+  "rotation_rmse": 0.9637731045657861,
+  "rpe_rotation_rmse": null,
+  "rpe_translation_rmse": null,
+  "sample_count": 48,
+  "static_control_drift_p95": null,
+  "translation_rmse": 4.0462053624164085,
+  "unaffected_state_drift_p95": null,
+  "unaffected_state_drift_rmse": null
+}

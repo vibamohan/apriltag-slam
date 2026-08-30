@@ -1,0 +1,22 @@
+# Landmark posterior and the evidence responsible for the transition.
+uint32 schema_version
+string run_id
+int32 id
+float64 health_probability
+# enum
+uint8 HEALTHY=0
+uint8 MOVED=1
+uint8 ROBOT_FAULT=2
+uint8 MISSING=3
+uint8 OCCLUDED_OR_DEGRADED=4
+uint8 state
+float64[5] state_probabilities
+float64 entropy
+float64 detection_probability
+uint32 observation_count
+uint32 independent_viewpoint_count
+string transition_reason
+string[] dominant_evidence
+uint64 source_snapshot_id
+uint64 map_version
+builtin_interfaces/Time timestamp

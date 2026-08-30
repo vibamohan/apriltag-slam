@@ -1,0 +1,10 @@
+{
+  "name": "ROS 2 Lyrical + Gazebo",
+  "build": {"dockerfile": "../Dockerfile", "context": ".."},
+  "workspaceFolder": "/workspace",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+  "runArgs": ["--ipc=host"],
+  "containerEnv": {"ROS_DISTRO": "lyrical", "QT_X11_NO_MITSHM": "1"},
+  "customizations": {"vscode": {"extensions": ["ms-iot.vscode-ros", "ms-vscode.cpptools", "ms-python.python"]}},
+  "remoteUser": "root"
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<sdf version="1.10">
+  <world name="open_room_world">
+    <physics name="1ms" type="ignored"><max_step_size>0.001</max_step_size><real_time_factor>1</real_time_factor></physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/><plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/><plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/><plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors"><render_engine>ogre2</render_engine></plugin><plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+    <light name="sun" type="directional"><pose>0 0 10 0 0 0</pose><diffuse>1 1 1 1</diffuse><direction>-.2 -.3 -1</direction></light>
+    <model name="open_room"><static>true</static><link name="structure">
+      <collision name="floor"><pose>0 0 -.05 0 0 0</pose><geometry><box><size>18 18 .1</size></box></geometry></collision><visual name="floor_v"><pose>0 0 -.05 0 0 0</pose><geometry><box><size>18 18 .1</size></box></geometry></visual>
+      <collision name="north"><pose>0 9 1.25 0 0 0</pose><geometry><box><size>18 .15 2.5</size></box></geometry></collision><visual name="north_v"><pose>0 9 1.25 0 0 0</pose><geometry><box><size>18 .15 2.5</size></box></geometry></visual>
+      <collision name="east"><pose>9 0 1.25 0 0 0</pose><geometry><box><size>.15 18 2.5</size></box></geometry></collision><visual name="east_v"><pose>9 0 1.25 0 0 0</pose><geometry><box><size>.15 18 2.5</size></box></geometry></visual>
+    </link></model>
+    <model name="occluder"><static>true</static><pose>0 0 -5 0 0 0</pose><link name="panel"><collision name="collision"><geometry><box><size>.5 .05 .5</size></box></geometry></collision><visual name="visual"><geometry><box><size>.5 .05 .5</size></box></geometry></visual></link></model>
+    <include><uri>model://Apriltag36_11_00000</uri><name>tag_0</name><pose>2 3 1.0 1.5708 0 -.6</pose></include><include><uri>model://Apriltag36_11_00001</uri><name>tag_1</name><pose>4 5 1.2 1.5708 0 -.7</pose></include><include><uri>model://Apriltag36_11_00002</uri><name>tag_2</name><pose>7 4 1.1 1.5708 0 -1.2</pose></include><include><uri>model://Apriltag36_11_00003</uri><name>tag_3</name><pose>8 -1 1.2 1.5708 0 -1.5708</pose></include><include><uri>model://Apriltag36_11_00004</uri><name>tag_4</name><pose>3 -5 1.0 1.5708 0 2.6</pose></include><include><uri>model://Apriltag36_11_00005</uri><name>tag_5</name><pose>-2 6 1.2 1.5708 0 .4</pose></include>
+  </world>
+</sdf>

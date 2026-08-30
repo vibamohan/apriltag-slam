@@ -1,0 +1,11 @@
+# Direct Python dependencies verified on the 2026-08-21 development host.
+# ROS/Gazebo system dependencies remain pinned by Dockerfile's Lyrical image.
+jsonschema==4.19.2
+matplotlib==3.10.7
+numpy==2.3.5
+opencv-python==4.10.0
+pandas==2.3.3
+PyYAML==6.0.3
+scipy==1.16.3
+shap==0.49.1
+torch==2.13.0

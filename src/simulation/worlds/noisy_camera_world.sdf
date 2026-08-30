@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<sdf version="1.10">
+  <world name="noisy_camera_world">
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+    <light name="sun" type="directional">
+      <pose>0 0 8 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.3 -0.4 -1</direction>
+    </light>
+    <include>
+      <uri>model://warehouse</uri>
+    </include>
+    <include>
+      <uri>model://Apriltag36_11_00000</uri>
+      <name>tag_0</name>
+      <pose>1.57 2.32 1.0 1.5708 0 -0.594</pose>
+    </include>
+    <include>
+      <uri>model://Apriltag36_11_00001</uri>
+      <name>tag_1</name>
+      <pose>2.1 2.8 1.1 1.5708 0 -0.594</pose>
+    </include>
+    <include>
+      <uri>model://Apriltag36_11_00002</uri>
+      <name>tag_2</name>
+      <pose>2.7 3.3 1.2 1.5708 0 -0.594</pose>
+    </include>
+    <include>
+      <uri>model://Apriltag36_11_00003</uri>
+      <name>tag_3</name>
+      <pose>7.9 -3 1.2 1.5708 0 -1.5708</pose>
+    </include>
+    <include>
+      <uri>model://Apriltag36_11_00004</uri>
+      <name>tag_4</name>
+      <pose>-7.9 1 1.2 1.5708 0 1.5708</pose>
+    </include>
+    <include>
+      <uri>model://Apriltag36_11_00005</uri>
+      <name>tag_5</name>
+      <pose>-7.9 -4 1.2 1.5708 0 1.5708</pose>
+    </include>
+  </world>
+</sdf>

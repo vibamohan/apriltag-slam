@@ -1,0 +1,1781 @@
+{
+  "schema_version": 2,
+  "name": "minority_development_campaign_v1",
+  "duration_seconds": 18.0,
+  "topics": [
+    "/clock",
+    "/camera/image_raw",
+    "/camera/camera_info",
+    "/imu/data",
+    "/raw_odom",
+    "/odom",
+    "/map_odom",
+    "/ground_truth/odom",
+    "/tf",
+    "/tf_static",
+    "/tag_detections",
+    "/landmark_observations",
+    "/simulator_ground_truth",
+    "/visibility_expectations",
+    "/graph_diagnostics",
+    "/landmark_health",
+    "/repair_proposals",
+    "/repair_status"
+  ],
+  "required_topics": [
+    "/clock",
+    "/camera/image_raw",
+    "/camera/camera_info",
+    "/imu/data",
+    "/raw_odom",
+    "/odom",
+    "/ground_truth/odom",
+    "/tf",
+    "/tf_static",
+    "/simulator_ground_truth",
+    "/visibility_expectations",
+    "/landmark_health"
+  ],
+  "trials": [
+    {
+      "id": "minority_static_translated_10cm",
+      "world": "static_world",
+      "seed": 40000,
+      "condition": "translated_10cm",
+      "split": "train",
+      "trajectory_config": "trajectory_static_repair.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 6,
+      "mutation_enabled": false,
+      "event": {
+        "label": "translated",
+        "time_seconds": 4.0,
+        "entity_name": "tag_0",
+        "affected_tag_id": 0,
+        "old_pose_xyz_rpy": [
+          1.57,
+          2.32,
+          1,
+          1.5708,
+          0,
+          -0.594
+        ],
+        "new_pose_xyz_rpy": [
+          1.57,
+          2.42,
+          1,
+          1.5708,
+          0,
+          -0.594
+        ]
+      },
+      "expected": {
+        "diagnosis": "moved",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_static_translated_25cm",
+      "world": "static_world",
+      "seed": 40017,
+      "condition": "translated_25cm",
+      "split": "train",
+      "trajectory_config": "trajectory_static_repair.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 6,
+      "mutation_enabled": false,
+      "event": {
+        "label": "translated",
+        "time_seconds": 4.0,
+        "entity_name": "tag_0",
+        "affected_tag_id": 0,
+        "old_pose_xyz_rpy": [
+          1.57,
+          2.32,
+          1,
+          1.5708,
+          0,
+          -0.594
+        ],
+        "new_pose_xyz_rpy": [
+          1.57,
+          2.57,
+          1,
+          1.5708,
+          0,
+          -0.594
+        ]
+      },
+      "expected": {
+        "diagnosis": "moved",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_static_translated_50cm",
+      "world": "static_world",
+      "seed": 40034,
+      "condition": "translated_50cm",
+      "split": "train",
+      "trajectory_config": "trajectory_static_repair.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 6,
+      "mutation_enabled": false,
+      "event": {
+        "label": "translated",
+        "time_seconds": 4.0,
+        "entity_name": "tag_0",
+        "affected_tag_id": 0,
+        "old_pose_xyz_rpy": [
+          1.57,
+          2.32,
+          1,
+          1.5708,
+          0,
+          -0.594
+        ],
+        "new_pose_xyz_rpy": [
+          1.57,
+          2.82,
+          1,
+          1.5708,
+          0,
+          -0.594
+        ]
+      },
+      "expected": {
+        "diagnosis": "moved",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_static_robot_fault_0",
+      "world": "static_world",
+      "seed": 40051,
+      "condition": "robot_fault_0",
+      "split": "train",
+      "trajectory_config": "trajectory_static_repair.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 0,
+      "mutation_enabled": false,
+      "event": {
+        "label": "robot_pose_fault",
+        "time_seconds": 4.0,
+        "duration_seconds": 8.0,
+        "odometry_fault": {
+          "x_bias": 0.2,
+          "y_bias": -0.08,
+          "yaw_bias": 0.06
+        }
+      },
+      "expected": {
+        "diagnosis": "robot_fault",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_static_robot_fault_1",
+      "world": "static_world",
+      "seed": 40068,
+      "condition": "robot_fault_1",
+      "split": "train",
+      "trajectory_config": "trajectory_static_repair.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 0,
+      "mutation_enabled": false,
+      "event": {
+        "label": "robot_pose_fault",
+        "time_seconds": 4.0,
+        "duration_seconds": 8.0,
+        "odometry_fault": {
+          "x_bias": 0.35,
+          "y_bias": -0.1,
+          "yaw_bias": 0.12
+        }
+      },
+      "expected": {
+        "diagnosis": "robot_fault",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_static_robot_fault_2",
+      "world": "static_world",
+      "seed": 40085,
+      "condition": "robot_fault_2",
+      "split": "train",
+      "trajectory_config": "trajectory_static_repair.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 0,
+      "mutation_enabled": false,
+      "event": {
+        "label": "robot_pose_fault",
+        "time_seconds": 4.0,
+        "duration_seconds": 8.0,
+        "odometry_fault": {
+          "x_bias": 0.55,
+          "y_bias": 0.2,
+          "yaw_bias": 0.22
+        }
+      },
+      "expected": {
+        "diagnosis": "robot_fault",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_static_missing_0",
+      "world": "static_world",
+      "seed": 40102,
+      "condition": "missing_0",
+      "split": "train",
+      "trajectory_config": "trajectory_static_repair.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 6,
+      "mutation_enabled": false,
+      "event": {
+        "label": "removed",
+        "time_seconds": 4.0,
+        "entity_name": "tag_0",
+        "affected_tag_id": 0,
+        "old_pose_xyz_rpy": [
+          1.57,
+          2.32,
+          1,
+          1.5708,
+          0,
+          -0.594
+        ],
+        "new_pose_xyz_rpy": [
+          1.57,
+          2.32,
+          1,
+          1.5708,
+          0,
+          -0.594
+        ]
+      },
+      "expected": {
+        "diagnosis": "missing",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_static_missing_1",
+      "world": "static_world",
+      "seed": 40119,
+      "condition": "missing_1",
+      "split": "train",
+      "trajectory_config": "trajectory_static_repair.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 6,
+      "mutation_enabled": false,
+      "event": {
+        "label": "removed",
+        "time_seconds": 4.0,
+        "entity_name": "tag_0",
+        "affected_tag_id": 0,
+        "old_pose_xyz_rpy": [
+          1.57,
+          2.32,
+          1,
+          1.5708,
+          0,
+          -0.594
+        ],
+        "new_pose_xyz_rpy": [
+          1.57,
+          2.32,
+          1,
+          1.5708,
+          0,
+          -0.594
+        ]
+      },
+      "expected": {
+        "diagnosis": "missing",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_static_missing_2",
+      "world": "static_world",
+      "seed": 40136,
+      "condition": "missing_2",
+      "split": "train",
+      "trajectory_config": "trajectory_static_repair.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 6,
+      "mutation_enabled": false,
+      "event": {
+        "label": "removed",
+        "time_seconds": 4.0,
+        "entity_name": "tag_0",
+        "affected_tag_id": 0,
+        "old_pose_xyz_rpy": [
+          1.57,
+          2.32,
+          1,
+          1.5708,
+          0,
+          -0.594
+        ],
+        "new_pose_xyz_rpy": [
+          1.57,
+          2.32,
+          1,
+          1.5708,
+          0,
+          -0.594
+        ]
+      },
+      "expected": {
+        "diagnosis": "missing",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_static_occluded_short",
+      "world": "static_world",
+      "seed": 40153,
+      "condition": "occluded_short",
+      "split": "train",
+      "trajectory_config": "trajectory_static_repair.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 6,
+      "mutation_enabled": false,
+      "event": {
+        "label": "occluded",
+        "time_seconds": 4.0,
+        "duration_seconds": 6.0,
+        "entity_name": "occluder",
+        "affected_tag_id": 0,
+        "old_pose_xyz_rpy": [
+          1.57,
+          2.32,
+          1,
+          1.5708,
+          0,
+          -0.594
+        ],
+        "new_pose_xyz_rpy": [
+          1.57,
+          2.32,
+          1,
+          1.5708,
+          0,
+          -0.594
+        ],
+        "entity_pose_xyz_rpy": [
+          1.45,
+          2.2,
+          1,
+          0,
+          0,
+          -0.594
+        ]
+      },
+      "expected": {
+        "diagnosis": "occluded_or_degraded",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_static_occluded_long",
+      "world": "static_world",
+      "seed": 40170,
+      "condition": "occluded_long",
+      "split": "train",
+      "trajectory_config": "trajectory_static_repair.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 6,
+      "mutation_enabled": false,
+      "event": {
+        "label": "occluded",
+        "time_seconds": 4.0,
+        "duration_seconds": 10.0,
+        "entity_name": "occluder",
+        "affected_tag_id": 0,
+        "old_pose_xyz_rpy": [
+          1.57,
+          2.32,
+          1,
+          1.5708,
+          0,
+          -0.594
+        ],
+        "new_pose_xyz_rpy": [
+          1.57,
+          2.32,
+          1,
+          1.5708,
+          0,
+          -0.594
+        ],
+        "entity_pose_xyz_rpy": [
+          1.45,
+          2.2,
+          1,
+          0,
+          0,
+          -0.594
+        ]
+      },
+      "expected": {
+        "diagnosis": "occluded_or_degraded",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_static_degraded",
+      "world": "static_world",
+      "seed": 40187,
+      "condition": "degraded",
+      "split": "train",
+      "trajectory_config": "trajectory_static_repair.yaml",
+      "camera_noise_stddev": 0.008,
+      "event_warmup_observations": 6,
+      "mutation_enabled": false,
+      "event": {
+        "label": "degraded",
+        "time_seconds": 4.0,
+        "duration_seconds": 10.0,
+        "entity_name": "occluder",
+        "affected_tag_id": 0,
+        "old_pose_xyz_rpy": [
+          1.57,
+          2.32,
+          1,
+          1.5708,
+          0,
+          -0.594
+        ],
+        "new_pose_xyz_rpy": [
+          1.57,
+          2.32,
+          1,
+          1.5708,
+          0,
+          -0.594
+        ],
+        "entity_pose_xyz_rpy": [
+          1.45,
+          2.3200000000000003,
+          1,
+          0,
+          0,
+          -0.594
+        ]
+      },
+      "expected": {
+        "diagnosis": "occluded_or_degraded",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_corridor_translated_10cm",
+      "world": "corridor_world",
+      "seed": 41000,
+      "condition": "translated_10cm",
+      "split": "train",
+      "trajectory_config": "trajectory_corridor_repair.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 6,
+      "mutation_enabled": false,
+      "event": {
+        "label": "translated",
+        "time_seconds": 4.0,
+        "entity_name": "tag_0",
+        "affected_tag_id": 0,
+        "old_pose_xyz_rpy": [
+          2,
+          2.4,
+          1.1,
+          1.5708,
+          0,
+          0
+        ],
+        "new_pose_xyz_rpy": [
+          2.1,
+          2.4,
+          1.1,
+          1.5708,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "diagnosis": "moved",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_corridor_translated_25cm",
+      "world": "corridor_world",
+      "seed": 41017,
+      "condition": "translated_25cm",
+      "split": "train",
+      "trajectory_config": "trajectory_corridor_repair.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 6,
+      "mutation_enabled": false,
+      "event": {
+        "label": "translated",
+        "time_seconds": 4.0,
+        "entity_name": "tag_0",
+        "affected_tag_id": 0,
+        "old_pose_xyz_rpy": [
+          2,
+          2.4,
+          1.1,
+          1.5708,
+          0,
+          0
+        ],
+        "new_pose_xyz_rpy": [
+          2.25,
+          2.4,
+          1.1,
+          1.5708,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "diagnosis": "moved",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_corridor_translated_50cm",
+      "world": "corridor_world",
+      "seed": 41034,
+      "condition": "translated_50cm",
+      "split": "train",
+      "trajectory_config": "trajectory_corridor_repair.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 6,
+      "mutation_enabled": false,
+      "event": {
+        "label": "translated",
+        "time_seconds": 4.0,
+        "entity_name": "tag_0",
+        "affected_tag_id": 0,
+        "old_pose_xyz_rpy": [
+          2,
+          2.4,
+          1.1,
+          1.5708,
+          0,
+          0
+        ],
+        "new_pose_xyz_rpy": [
+          2.5,
+          2.4,
+          1.1,
+          1.5708,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "diagnosis": "moved",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_corridor_robot_fault_0",
+      "world": "corridor_world",
+      "seed": 41051,
+      "condition": "robot_fault_0",
+      "split": "train",
+      "trajectory_config": "trajectory_corridor_repair.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 0,
+      "mutation_enabled": false,
+      "event": {
+        "label": "robot_pose_fault",
+        "time_seconds": 4.0,
+        "duration_seconds": 8.0,
+        "odometry_fault": {
+          "x_bias": 0.2,
+          "y_bias": -0.08,
+          "yaw_bias": 0.06
+        }
+      },
+      "expected": {
+        "diagnosis": "robot_fault",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_corridor_robot_fault_1",
+      "world": "corridor_world",
+      "seed": 41068,
+      "condition": "robot_fault_1",
+      "split": "train",
+      "trajectory_config": "trajectory_corridor_repair.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 0,
+      "mutation_enabled": false,
+      "event": {
+        "label": "robot_pose_fault",
+        "time_seconds": 4.0,
+        "duration_seconds": 8.0,
+        "odometry_fault": {
+          "x_bias": 0.35,
+          "y_bias": -0.1,
+          "yaw_bias": 0.12
+        }
+      },
+      "expected": {
+        "diagnosis": "robot_fault",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_corridor_robot_fault_2",
+      "world": "corridor_world",
+      "seed": 41085,
+      "condition": "robot_fault_2",
+      "split": "train",
+      "trajectory_config": "trajectory_corridor_repair.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 0,
+      "mutation_enabled": false,
+      "event": {
+        "label": "robot_pose_fault",
+        "time_seconds": 4.0,
+        "duration_seconds": 8.0,
+        "odometry_fault": {
+          "x_bias": 0.55,
+          "y_bias": 0.2,
+          "yaw_bias": 0.22
+        }
+      },
+      "expected": {
+        "diagnosis": "robot_fault",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_corridor_missing_0",
+      "world": "corridor_world",
+      "seed": 41102,
+      "condition": "missing_0",
+      "split": "train",
+      "trajectory_config": "trajectory_corridor_repair.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 6,
+      "mutation_enabled": false,
+      "event": {
+        "label": "removed",
+        "time_seconds": 4.0,
+        "entity_name": "tag_0",
+        "affected_tag_id": 0,
+        "old_pose_xyz_rpy": [
+          2,
+          2.4,
+          1.1,
+          1.5708,
+          0,
+          0
+        ],
+        "new_pose_xyz_rpy": [
+          2,
+          2.4,
+          1.1,
+          1.5708,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "diagnosis": "missing",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_corridor_missing_1",
+      "world": "corridor_world",
+      "seed": 41119,
+      "condition": "missing_1",
+      "split": "train",
+      "trajectory_config": "trajectory_corridor_repair.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 6,
+      "mutation_enabled": false,
+      "event": {
+        "label": "removed",
+        "time_seconds": 4.0,
+        "entity_name": "tag_0",
+        "affected_tag_id": 0,
+        "old_pose_xyz_rpy": [
+          2,
+          2.4,
+          1.1,
+          1.5708,
+          0,
+          0
+        ],
+        "new_pose_xyz_rpy": [
+          2,
+          2.4,
+          1.1,
+          1.5708,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "diagnosis": "missing",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_corridor_missing_2",
+      "world": "corridor_world",
+      "seed": 41136,
+      "condition": "missing_2",
+      "split": "train",
+      "trajectory_config": "trajectory_corridor_repair.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 6,
+      "mutation_enabled": false,
+      "event": {
+        "label": "removed",
+        "time_seconds": 4.0,
+        "entity_name": "tag_0",
+        "affected_tag_id": 0,
+        "old_pose_xyz_rpy": [
+          2,
+          2.4,
+          1.1,
+          1.5708,
+          0,
+          0
+        ],
+        "new_pose_xyz_rpy": [
+          2,
+          2.4,
+          1.1,
+          1.5708,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "diagnosis": "missing",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_corridor_occluded_short",
+      "world": "corridor_world",
+      "seed": 41153,
+      "condition": "occluded_short",
+      "split": "train",
+      "trajectory_config": "trajectory_corridor_repair.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 6,
+      "mutation_enabled": false,
+      "event": {
+        "label": "occluded",
+        "time_seconds": 4.0,
+        "duration_seconds": 6.0,
+        "entity_name": "occluder",
+        "affected_tag_id": 0,
+        "old_pose_xyz_rpy": [
+          2,
+          2.4,
+          1.1,
+          1.5708,
+          0,
+          0
+        ],
+        "new_pose_xyz_rpy": [
+          2,
+          2.4,
+          1.1,
+          1.5708,
+          0,
+          0
+        ],
+        "entity_pose_xyz_rpy": [
+          2,
+          2.15,
+          1.1,
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "diagnosis": "occluded_or_degraded",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_corridor_occluded_long",
+      "world": "corridor_world",
+      "seed": 41170,
+      "condition": "occluded_long",
+      "split": "train",
+      "trajectory_config": "trajectory_corridor_repair.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 6,
+      "mutation_enabled": false,
+      "event": {
+        "label": "occluded",
+        "time_seconds": 4.0,
+        "duration_seconds": 10.0,
+        "entity_name": "occluder",
+        "affected_tag_id": 0,
+        "old_pose_xyz_rpy": [
+          2,
+          2.4,
+          1.1,
+          1.5708,
+          0,
+          0
+        ],
+        "new_pose_xyz_rpy": [
+          2,
+          2.4,
+          1.1,
+          1.5708,
+          0,
+          0
+        ],
+        "entity_pose_xyz_rpy": [
+          2,
+          2.15,
+          1.1,
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "diagnosis": "occluded_or_degraded",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_corridor_degraded",
+      "world": "corridor_world",
+      "seed": 41187,
+      "condition": "degraded",
+      "split": "train",
+      "trajectory_config": "trajectory_corridor_repair.yaml",
+      "camera_noise_stddev": 0.008,
+      "event_warmup_observations": 6,
+      "mutation_enabled": false,
+      "event": {
+        "label": "degraded",
+        "time_seconds": 4.0,
+        "duration_seconds": 10.0,
+        "entity_name": "occluder",
+        "affected_tag_id": 0,
+        "old_pose_xyz_rpy": [
+          2,
+          2.4,
+          1.1,
+          1.5708,
+          0,
+          0
+        ],
+        "new_pose_xyz_rpy": [
+          2,
+          2.4,
+          1.1,
+          1.5708,
+          0,
+          0
+        ],
+        "entity_pose_xyz_rpy": [
+          2,
+          2.27,
+          1.1,
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "diagnosis": "occluded_or_degraded",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_cluttered_office_translated_10cm",
+      "world": "cluttered_office_world",
+      "seed": 42000,
+      "condition": "translated_10cm",
+      "split": "validation",
+      "trajectory_config": "trajectory_cluttered_office.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 6,
+      "mutation_enabled": false,
+      "event": {
+        "label": "translated",
+        "time_seconds": 4.0,
+        "entity_name": "tag_0",
+        "affected_tag_id": 0,
+        "old_pose_xyz_rpy": [
+          1.5,
+          2.5,
+          1.1,
+          1.5708,
+          0,
+          -0.4
+        ],
+        "new_pose_xyz_rpy": [
+          1.5,
+          2.6,
+          1.1,
+          1.5708,
+          0,
+          -0.4
+        ]
+      },
+      "expected": {
+        "diagnosis": "moved",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_cluttered_office_translated_25cm",
+      "world": "cluttered_office_world",
+      "seed": 42017,
+      "condition": "translated_25cm",
+      "split": "validation",
+      "trajectory_config": "trajectory_cluttered_office.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 6,
+      "mutation_enabled": false,
+      "event": {
+        "label": "translated",
+        "time_seconds": 4.0,
+        "entity_name": "tag_0",
+        "affected_tag_id": 0,
+        "old_pose_xyz_rpy": [
+          1.5,
+          2.5,
+          1.1,
+          1.5708,
+          0,
+          -0.4
+        ],
+        "new_pose_xyz_rpy": [
+          1.5,
+          2.75,
+          1.1,
+          1.5708,
+          0,
+          -0.4
+        ]
+      },
+      "expected": {
+        "diagnosis": "moved",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_cluttered_office_translated_50cm",
+      "world": "cluttered_office_world",
+      "seed": 42034,
+      "condition": "translated_50cm",
+      "split": "validation",
+      "trajectory_config": "trajectory_cluttered_office.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 6,
+      "mutation_enabled": false,
+      "event": {
+        "label": "translated",
+        "time_seconds": 4.0,
+        "entity_name": "tag_0",
+        "affected_tag_id": 0,
+        "old_pose_xyz_rpy": [
+          1.5,
+          2.5,
+          1.1,
+          1.5708,
+          0,
+          -0.4
+        ],
+        "new_pose_xyz_rpy": [
+          1.5,
+          3.0,
+          1.1,
+          1.5708,
+          0,
+          -0.4
+        ]
+      },
+      "expected": {
+        "diagnosis": "moved",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_cluttered_office_robot_fault_0",
+      "world": "cluttered_office_world",
+      "seed": 42051,
+      "condition": "robot_fault_0",
+      "split": "validation",
+      "trajectory_config": "trajectory_cluttered_office.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 0,
+      "mutation_enabled": false,
+      "event": {
+        "label": "robot_pose_fault",
+        "time_seconds": 4.0,
+        "duration_seconds": 8.0,
+        "odometry_fault": {
+          "x_bias": 0.2,
+          "y_bias": -0.08,
+          "yaw_bias": 0.06
+        }
+      },
+      "expected": {
+        "diagnosis": "robot_fault",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_cluttered_office_robot_fault_1",
+      "world": "cluttered_office_world",
+      "seed": 42068,
+      "condition": "robot_fault_1",
+      "split": "validation",
+      "trajectory_config": "trajectory_cluttered_office.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 0,
+      "mutation_enabled": false,
+      "event": {
+        "label": "robot_pose_fault",
+        "time_seconds": 4.0,
+        "duration_seconds": 8.0,
+        "odometry_fault": {
+          "x_bias": 0.35,
+          "y_bias": -0.1,
+          "yaw_bias": 0.12
+        }
+      },
+      "expected": {
+        "diagnosis": "robot_fault",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_cluttered_office_robot_fault_2",
+      "world": "cluttered_office_world",
+      "seed": 42085,
+      "condition": "robot_fault_2",
+      "split": "validation",
+      "trajectory_config": "trajectory_cluttered_office.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 0,
+      "mutation_enabled": false,
+      "event": {
+        "label": "robot_pose_fault",
+        "time_seconds": 4.0,
+        "duration_seconds": 8.0,
+        "odometry_fault": {
+          "x_bias": 0.55,
+          "y_bias": 0.2,
+          "yaw_bias": 0.22
+        }
+      },
+      "expected": {
+        "diagnosis": "robot_fault",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_cluttered_office_missing_0",
+      "world": "cluttered_office_world",
+      "seed": 42102,
+      "condition": "missing_0",
+      "split": "validation",
+      "trajectory_config": "trajectory_cluttered_office.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 6,
+      "mutation_enabled": false,
+      "event": {
+        "label": "removed",
+        "time_seconds": 4.0,
+        "entity_name": "tag_0",
+        "affected_tag_id": 0,
+        "old_pose_xyz_rpy": [
+          1.5,
+          2.5,
+          1.1,
+          1.5708,
+          0,
+          -0.4
+        ],
+        "new_pose_xyz_rpy": [
+          1.5,
+          2.5,
+          1.1,
+          1.5708,
+          0,
+          -0.4
+        ]
+      },
+      "expected": {
+        "diagnosis": "missing",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_cluttered_office_missing_1",
+      "world": "cluttered_office_world",
+      "seed": 42119,
+      "condition": "missing_1",
+      "split": "validation",
+      "trajectory_config": "trajectory_cluttered_office.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 6,
+      "mutation_enabled": false,
+      "event": {
+        "label": "removed",
+        "time_seconds": 4.0,
+        "entity_name": "tag_0",
+        "affected_tag_id": 0,
+        "old_pose_xyz_rpy": [
+          1.5,
+          2.5,
+          1.1,
+          1.5708,
+          0,
+          -0.4
+        ],
+        "new_pose_xyz_rpy": [
+          1.5,
+          2.5,
+          1.1,
+          1.5708,
+          0,
+          -0.4
+        ]
+      },
+      "expected": {
+        "diagnosis": "missing",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_cluttered_office_missing_2",
+      "world": "cluttered_office_world",
+      "seed": 42136,
+      "condition": "missing_2",
+      "split": "validation",
+      "trajectory_config": "trajectory_cluttered_office.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 6,
+      "mutation_enabled": false,
+      "event": {
+        "label": "removed",
+        "time_seconds": 4.0,
+        "entity_name": "tag_0",
+        "affected_tag_id": 0,
+        "old_pose_xyz_rpy": [
+          1.5,
+          2.5,
+          1.1,
+          1.5708,
+          0,
+          -0.4
+        ],
+        "new_pose_xyz_rpy": [
+          1.5,
+          2.5,
+          1.1,
+          1.5708,
+          0,
+          -0.4
+        ]
+      },
+      "expected": {
+        "diagnosis": "missing",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_cluttered_office_occluded_short",
+      "world": "cluttered_office_world",
+      "seed": 42153,
+      "condition": "occluded_short",
+      "split": "validation",
+      "trajectory_config": "trajectory_cluttered_office.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 6,
+      "mutation_enabled": false,
+      "event": {
+        "label": "occluded",
+        "time_seconds": 4.0,
+        "duration_seconds": 6.0,
+        "entity_name": "occluder",
+        "affected_tag_id": 0,
+        "old_pose_xyz_rpy": [
+          1.5,
+          2.5,
+          1.1,
+          1.5708,
+          0,
+          -0.4
+        ],
+        "new_pose_xyz_rpy": [
+          1.5,
+          2.5,
+          1.1,
+          1.5708,
+          0,
+          -0.4
+        ],
+        "entity_pose_xyz_rpy": [
+          1.4,
+          2.3,
+          1.1,
+          0,
+          0,
+          -0.4
+        ]
+      },
+      "expected": {
+        "diagnosis": "occluded_or_degraded",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_cluttered_office_occluded_long",
+      "world": "cluttered_office_world",
+      "seed": 42170,
+      "condition": "occluded_long",
+      "split": "validation",
+      "trajectory_config": "trajectory_cluttered_office.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 6,
+      "mutation_enabled": false,
+      "event": {
+        "label": "occluded",
+        "time_seconds": 4.0,
+        "duration_seconds": 10.0,
+        "entity_name": "occluder",
+        "affected_tag_id": 0,
+        "old_pose_xyz_rpy": [
+          1.5,
+          2.5,
+          1.1,
+          1.5708,
+          0,
+          -0.4
+        ],
+        "new_pose_xyz_rpy": [
+          1.5,
+          2.5,
+          1.1,
+          1.5708,
+          0,
+          -0.4
+        ],
+        "entity_pose_xyz_rpy": [
+          1.4,
+          2.3,
+          1.1,
+          0,
+          0,
+          -0.4
+        ]
+      },
+      "expected": {
+        "diagnosis": "occluded_or_degraded",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_cluttered_office_degraded",
+      "world": "cluttered_office_world",
+      "seed": 42187,
+      "condition": "degraded",
+      "split": "validation",
+      "trajectory_config": "trajectory_cluttered_office.yaml",
+      "camera_noise_stddev": 0.008,
+      "event_warmup_observations": 6,
+      "mutation_enabled": false,
+      "event": {
+        "label": "degraded",
+        "time_seconds": 4.0,
+        "duration_seconds": 10.0,
+        "entity_name": "occluder",
+        "affected_tag_id": 0,
+        "old_pose_xyz_rpy": [
+          1.5,
+          2.5,
+          1.1,
+          1.5708,
+          0,
+          -0.4
+        ],
+        "new_pose_xyz_rpy": [
+          1.5,
+          2.5,
+          1.1,
+          1.5708,
+          0,
+          -0.4
+        ],
+        "entity_pose_xyz_rpy": [
+          1.4,
+          2.42,
+          1.1,
+          0,
+          0,
+          -0.4
+        ]
+      },
+      "expected": {
+        "diagnosis": "occluded_or_degraded",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_open_room_translated_10cm",
+      "world": "open_room_world",
+      "seed": 43000,
+      "condition": "translated_10cm",
+      "split": "validation",
+      "trajectory_config": "trajectory_open_room_repair.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 6,
+      "mutation_enabled": false,
+      "event": {
+        "label": "translated",
+        "time_seconds": 4.0,
+        "entity_name": "tag_0",
+        "affected_tag_id": 0,
+        "old_pose_xyz_rpy": [
+          2,
+          3,
+          1,
+          1.5708,
+          0,
+          -0.6
+        ],
+        "new_pose_xyz_rpy": [
+          2,
+          3.1,
+          1,
+          1.5708,
+          0,
+          -0.6
+        ]
+      },
+      "expected": {
+        "diagnosis": "moved",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_open_room_translated_25cm",
+      "world": "open_room_world",
+      "seed": 43017,
+      "condition": "translated_25cm",
+      "split": "validation",
+      "trajectory_config": "trajectory_open_room_repair.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 6,
+      "mutation_enabled": false,
+      "event": {
+        "label": "translated",
+        "time_seconds": 4.0,
+        "entity_name": "tag_0",
+        "affected_tag_id": 0,
+        "old_pose_xyz_rpy": [
+          2,
+          3,
+          1,
+          1.5708,
+          0,
+          -0.6
+        ],
+        "new_pose_xyz_rpy": [
+          2,
+          3.25,
+          1,
+          1.5708,
+          0,
+          -0.6
+        ]
+      },
+      "expected": {
+        "diagnosis": "moved",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_open_room_translated_50cm",
+      "world": "open_room_world",
+      "seed": 43034,
+      "condition": "translated_50cm",
+      "split": "validation",
+      "trajectory_config": "trajectory_open_room_repair.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 6,
+      "mutation_enabled": false,
+      "event": {
+        "label": "translated",
+        "time_seconds": 4.0,
+        "entity_name": "tag_0",
+        "affected_tag_id": 0,
+        "old_pose_xyz_rpy": [
+          2,
+          3,
+          1,
+          1.5708,
+          0,
+          -0.6
+        ],
+        "new_pose_xyz_rpy": [
+          2,
+          3.5,
+          1,
+          1.5708,
+          0,
+          -0.6
+        ]
+      },
+      "expected": {
+        "diagnosis": "moved",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_open_room_robot_fault_0",
+      "world": "open_room_world",
+      "seed": 43051,
+      "condition": "robot_fault_0",
+      "split": "validation",
+      "trajectory_config": "trajectory_open_room_repair.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 0,
+      "mutation_enabled": false,
+      "event": {
+        "label": "robot_pose_fault",
+        "time_seconds": 4.0,
+        "duration_seconds": 8.0,
+        "odometry_fault": {
+          "x_bias": 0.2,
+          "y_bias": -0.08,
+          "yaw_bias": 0.06
+        }
+      },
+      "expected": {
+        "diagnosis": "robot_fault",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_open_room_robot_fault_1",
+      "world": "open_room_world",
+      "seed": 43068,
+      "condition": "robot_fault_1",
+      "split": "validation",
+      "trajectory_config": "trajectory_open_room_repair.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 0,
+      "mutation_enabled": false,
+      "event": {
+        "label": "robot_pose_fault",
+        "time_seconds": 4.0,
+        "duration_seconds": 8.0,
+        "odometry_fault": {
+          "x_bias": 0.35,
+          "y_bias": -0.1,
+          "yaw_bias": 0.12
+        }
+      },
+      "expected": {
+        "diagnosis": "robot_fault",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_open_room_robot_fault_2",
+      "world": "open_room_world",
+      "seed": 43085,
+      "condition": "robot_fault_2",
+      "split": "validation",
+      "trajectory_config": "trajectory_open_room_repair.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 0,
+      "mutation_enabled": false,
+      "event": {
+        "label": "robot_pose_fault",
+        "time_seconds": 4.0,
+        "duration_seconds": 8.0,
+        "odometry_fault": {
+          "x_bias": 0.55,
+          "y_bias": 0.2,
+          "yaw_bias": 0.22
+        }
+      },
+      "expected": {
+        "diagnosis": "robot_fault",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_open_room_missing_0",
+      "world": "open_room_world",
+      "seed": 43102,
+      "condition": "missing_0",
+      "split": "validation",
+      "trajectory_config": "trajectory_open_room_repair.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 6,
+      "mutation_enabled": false,
+      "event": {
+        "label": "removed",
+        "time_seconds": 4.0,
+        "entity_name": "tag_0",
+        "affected_tag_id": 0,
+        "old_pose_xyz_rpy": [
+          2,
+          3,
+          1,
+          1.5708,
+          0,
+          -0.6
+        ],
+        "new_pose_xyz_rpy": [
+          2,
+          3,
+          1,
+          1.5708,
+          0,
+          -0.6
+        ]
+      },
+      "expected": {
+        "diagnosis": "missing",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_open_room_missing_1",
+      "world": "open_room_world",
+      "seed": 43119,
+      "condition": "missing_1",
+      "split": "validation",
+      "trajectory_config": "trajectory_open_room_repair.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 6,
+      "mutation_enabled": false,
+      "event": {
+        "label": "removed",
+        "time_seconds": 4.0,
+        "entity_name": "tag_0",
+        "affected_tag_id": 0,
+        "old_pose_xyz_rpy": [
+          2,
+          3,
+          1,
+          1.5708,
+          0,
+          -0.6
+        ],
+        "new_pose_xyz_rpy": [
+          2,
+          3,
+          1,
+          1.5708,
+          0,
+          -0.6
+        ]
+      },
+      "expected": {
+        "diagnosis": "missing",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_open_room_missing_2",
+      "world": "open_room_world",
+      "seed": 43136,
+      "condition": "missing_2",
+      "split": "validation",
+      "trajectory_config": "trajectory_open_room_repair.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 6,
+      "mutation_enabled": false,
+      "event": {
+        "label": "removed",
+        "time_seconds": 4.0,
+        "entity_name": "tag_0",
+        "affected_tag_id": 0,
+        "old_pose_xyz_rpy": [
+          2,
+          3,
+          1,
+          1.5708,
+          0,
+          -0.6
+        ],
+        "new_pose_xyz_rpy": [
+          2,
+          3,
+          1,
+          1.5708,
+          0,
+          -0.6
+        ]
+      },
+      "expected": {
+        "diagnosis": "missing",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_open_room_occluded_short",
+      "world": "open_room_world",
+      "seed": 43153,
+      "condition": "occluded_short",
+      "split": "validation",
+      "trajectory_config": "trajectory_open_room_repair.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 6,
+      "mutation_enabled": false,
+      "event": {
+        "label": "occluded",
+        "time_seconds": 4.0,
+        "duration_seconds": 6.0,
+        "entity_name": "occluder",
+        "affected_tag_id": 0,
+        "old_pose_xyz_rpy": [
+          2,
+          3,
+          1,
+          1.5708,
+          0,
+          -0.6
+        ],
+        "new_pose_xyz_rpy": [
+          2,
+          3,
+          1,
+          1.5708,
+          0,
+          -0.6
+        ],
+        "entity_pose_xyz_rpy": [
+          1.85,
+          2.8,
+          1,
+          0,
+          0,
+          -0.6
+        ]
+      },
+      "expected": {
+        "diagnosis": "occluded_or_degraded",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_open_room_occluded_long",
+      "world": "open_room_world",
+      "seed": 43170,
+      "condition": "occluded_long",
+      "split": "validation",
+      "trajectory_config": "trajectory_open_room_repair.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 6,
+      "mutation_enabled": false,
+      "event": {
+        "label": "occluded",
+        "time_seconds": 4.0,
+        "duration_seconds": 10.0,
+        "entity_name": "occluder",
+        "affected_tag_id": 0,
+        "old_pose_xyz_rpy": [
+          2,
+          3,
+          1,
+          1.5708,
+          0,
+          -0.6
+        ],
+        "new_pose_xyz_rpy": [
+          2,
+          3,
+          1,
+          1.5708,
+          0,
+          -0.6
+        ],
+        "entity_pose_xyz_rpy": [
+          1.85,
+          2.8,
+          1,
+          0,
+          0,
+          -0.6
+        ]
+      },
+      "expected": {
+        "diagnosis": "occluded_or_degraded",
+        "repair": false
+      }
+    },
+    {
+      "id": "minority_open_room_degraded",
+      "world": "open_room_world",
+      "seed": 43187,
+      "condition": "degraded",
+      "split": "validation",
+      "trajectory_config": "trajectory_open_room_repair.yaml",
+      "camera_noise_stddev": 0.008,
+      "event_warmup_observations": 6,
+      "mutation_enabled": false,
+      "event": {
+        "label": "degraded",
+        "time_seconds": 4.0,
+        "duration_seconds": 10.0,
+        "entity_name": "occluder",
+        "affected_tag_id": 0,
+        "old_pose_xyz_rpy": [
+          2,
+          3,
+          1,
+          1.5708,
+          0,
+          -0.6
+        ],
+        "new_pose_xyz_rpy": [
+          2,
+          3,
+          1,
+          1.5708,
+          0,
+          -0.6
+        ],
+        "entity_pose_xyz_rpy": [
+          1.85,
+          2.92,
+          1,
+          0,
+          0,
+          -0.6
+        ]
+      },
+      "expected": {
+        "diagnosis": "occluded_or_degraded",
+        "repair": false
+      }
+    }
+  ]
+}

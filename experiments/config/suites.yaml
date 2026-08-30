@@ -1,0 +1,108 @@
+schema_version: 1
+defaults:
+  duration: 20.0
+  evaluation:
+    alignment_method: nearest_ground_truth
+    alignment_tolerance_seconds: 0.10
+    repair_position_threshold_m: 0.10
+    minimum_post_repair_samples: 5
+  topics:
+    - /camera/image_raw
+    - /camera/camera_info
+    - /imu/data
+    - /raw_odom
+    - /trajectory_command
+    - /odom
+    - /map_odom
+    - /ground_truth/odom
+    - /tf
+    - /tf_static
+    - /tag_detections
+    - /landmark_observations
+    - /simulator_ground_truth
+    - /visibility_expectations
+    - /graph_diagnostics
+    - /landmark_health
+    - /repair_proposals
+    - /repair_status
+  required_topics:
+    - /camera/image_raw
+    - /camera/camera_info
+    - /imu/data
+    - /raw_odom
+    - /trajectory_command
+    - /odom
+    - /map_odom
+    - /ground_truth/odom
+    - /landmark_observations
+    - /simulator_ground_truth
+    - /graph_diagnostics
+    - /landmark_health
+
+suites:
+  trajectory_diversity:
+    scenario_files:
+      - controls/open_room_figure_eight.yaml
+      - controls/open_room_square_loop.yaml
+      - controls/open_room_continuous_loops.yaml
+  mentor_demo:
+    scenario_files:
+      - static_repair_scenario.yaml
+      - corridor_repair_scenario.yaml
+      - cluttered_repair_scenario.yaml
+      - stress/open_room_translated_20cm.yaml
+      - stress/noisy_camera_rotated_30deg.yaml
+      - stress/open_room_occluded.yaml
+      - stress/cluttered_degraded.yaml
+      - stress/corridor_removed.yaml
+      - stress/cluttered_robot_fault.yaml
+      - controls/static_healthy.yaml
+      - development/corridor_healthy_fresh.yaml
+  occlusion_reappearance_training:
+    scenario_files:
+      - training/static_occlusion_short.yaml
+      - training/static_occlusion_long.yaml
+      - training/cluttered_degraded_reappearance.yaml
+      - training/open_room_occlusion_reappearance.yaml
+      - training/static_removed_contrast.yaml
+      - controls/static_healthy.yaml
+  partial_fix_verification:
+    scenario_files:
+      - development/open_room_translated_partial_fix.yaml
+      - development/open_room_occluded_partial_fix.yaml
+      - development/cluttered_degraded_partial_fix.yaml
+      - development/noisy_camera_rotated_partial_fix.yaml
+  smoke:
+    repetitions: 1
+    scenarios: [healthy, displaced_20cm, occluded, noisy, robot_fault]
+    worlds: [static_world]
+  standard:
+    repetitions: 2
+    scenarios: [healthy, displaced_05cm, displaced_10cm, displaced_25cm,
+                occluded, removed, noisy, robot_fault]
+    worlds: [static_world, corridor_world, cluttered_office_world, open_room_world]
+  full:
+    repetitions: 5
+    scenarios: [healthy, displaced_02cm, displaced_05cm, displaced_10cm,
+                displaced_25cm, displaced_50cm, rotated_10deg, rotated_30deg,
+                rotated_60deg, occluded, removed, noisy, robot_fault]
+    worlds: [static_world, corridor_world, cluttered_office_world, open_room_world]
+
+worlds:
+  static_world:
+    split: development
+    target_pose: [1.57, 2.32, 1.0, 1.5708, 0.0, -0.594]
+    occluder_pose: [1.45, 2.20, 1.0, 0.0, 0.0, -0.594]
+  corridor_world:
+    split: development
+    target_pose: [2.0, 2.4, 1.1, 1.5708, 0.0, 0.0]
+    occluder_pose: [2.0, 2.15, 1.1, 0.0, 0.0, 0.0]
+  cluttered_office_world:
+    split: validation
+    trajectory_config: trajectory_cluttered_office.yaml
+    target_pose: [1.5, 2.5, 1.1, 1.5708, 0.0, -0.4]
+    occluder_pose: [1.4, 2.3, 1.1, 0.0, 0.0, -0.4]
+  open_room_world:
+    split: final
+    target_pose: [2.0, 3.0, 1.0, 1.5708, 0.0, -0.6]
+    occluder_pose: [1.85, 2.8, 1.0, 0.0, 0.0, -0.6]

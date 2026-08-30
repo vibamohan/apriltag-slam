@@ -1,0 +1,15 @@
+name: qualification_open_room_figure_eight
+seed: 20261101
+duration: 55.0
+world: open_room_world
+split: development
+trajectory_config: trajectory_figure_eight.yaml
+camera_noise_stddev: 0.003
+mutation_enabled: false
+event: {label: static, time_seconds: null}
+expected: {diagnosis: healthy, repair: false}
+evaluation:
+  alignment_method: nearest_ground_truth
+  alignment_tolerance_seconds: 0.10
+  minimum_supported_viewpoints: 3
+  repair_position_threshold_m: 0.10

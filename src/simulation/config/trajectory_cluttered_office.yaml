@@ -1,0 +1,12 @@
+trajectory_driver:
+  ros__parameters:
+    use_sim_time: true
+    # Hold the mapped tag-0 view through the complete temporary degradation
+    # window before collecting a second baseline. This makes expected misses
+    # causal evidence instead of rotating the camera away at event onset.
+    segment_durations: [5.0, 3.0, 12.0, 3.0, 2.0, 2.0, 3.0, 2.0]
+    linear_velocities: [0.0, 0.30, 0.0, 0.25, 0.0, 0.0, -0.20, 0.0]
+    angular_velocities: [0.0, 0.0, 0.0, 0.0, 0.0, 0.22, 0.0, 0.0]
+    linear_acceleration: 0.35
+    angular_acceleration: 0.6
+    publish_rate: 50.0

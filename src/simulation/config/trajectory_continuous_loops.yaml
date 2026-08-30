@@ -1,0 +1,11 @@
+trajectory_driver:
+  ros__parameters:
+    use_sim_time: true
+    # Alternating room-scale arcs form revisited curved loops without stopping
+    # at their crossings, exercising continuous-motion loop closure.
+    segment_durations: [2.0, 16.0, 16.0, 16.0, 16.0, 2.0]
+    linear_velocities: [0.0, 0.40, 0.40, 0.40, 0.40, 0.0]
+    angular_velocities: [0.0, 0.22, -0.22, -0.22, 0.22, 0.0]
+    linear_acceleration: 0.40
+    angular_acceleration: 0.50
+    publish_rate: 50.0

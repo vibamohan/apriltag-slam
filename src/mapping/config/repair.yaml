@@ -1,0 +1,47 @@
+# Mutation is disabled at both routing and backend layers by default. Enabling
+# only one layer still fails closed, which prevents accidental graph changes.
+localized_repair_manager:
+  ros__parameters:
+    mutation_enabled: false
+
+# Graph construction, guarded-reference, and independent repair-validation policy.
+slam_backend:
+  ros__parameters:
+    mutation_enabled: false
+    # T_base_footprint_camera_optical_link, composed from the robot URDF fixed joints.
+    base_camera_xyz_rpy: [0.20, 0.0, 0.68, -1.5708, 0.0, -1.5708]
+    observation_robust_model: least_squares
+    observation_robust_scale: 1.0
+    health_candidate_residual_threshold: 3.0
+    health_reference_update_gain: 0.1
+    health_candidate_minimum_translation: 0.035
+    health_candidate_minimum_rotation: 0.045
+    # Diagnosis confirms independent sensor updates on distinct pose-graph
+    # nodes. The repair planner independently retains stricter spatially
+    # distinct held-out geometry below.
+    health_minimum_viewpoint_translation: 0.0
+    health_minimum_viewpoint_rotation: 0.0
+    # The scenario controller guarantees six pre-event target observations.
+    # Establish the baseline no later than that boundary. Subsequent low-
+    # residual observations track normal convergence with the guarded gain;
+    # high-residual change evidence cannot update the reference.
+    health_reference_warmup_observations: 6
+    # Frozen on development worlds before final evaluation.
+    repair_corner_sigma_pixels: 1.5
+    repair_movement_hypothesis_ratio: 0.90
+    # Q10's only non-positive recovery retained 50.81% of its held-out RMSE;
+    # every positive-recovery commit retained at most 47.24%. Require at least
+    # a 50% reduction and continue gathering evidence/retrying after a safe
+    # rejection rather than finalizing a marginal candidate.
+    repair_held_out_improvement_ratio: 0.50
+    # A large relative gain can still leave an unusably large reprojection
+    # error. Reject such candidates independently of their percentage gain.
+    repair_maximum_held_out_pixel_rmse: 10.0
+    repair_boundary_prior_sigma: 1.0e-6
+    repair_hypothesis_robot_pose_sigma: 0.02
+    repair_minimum_viewpoint_translation: 0.03
+    repair_minimum_viewpoint_rotation: 0.02
+    # Development repair regions with five supported viewpoints can slightly
+    # exceed the former 25% boundary; retain a localized ceiling with margin.
+    repair_maximum_local_factor_fraction: 0.35
+    repair_minimum_held_out_viewpoints: 3

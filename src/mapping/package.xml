@@ -1,0 +1,3 @@
+<?xml version="1.0"?>
+<!-- ROS package manifest for the C++ GTSAM backend and Python GNN adapter. -->
+<package format="3"><name>robot_mapping</name><version>0.1.0</version><description>GTSAM landmark health and localized repair backend.</description><maintainer email="research@example.com">Robotics Researcher</maintainer><license>Apache-2.0</license><buildtool_depend>ament_cmake</buildtool_depend><depend>gtsam</depend><depend>rclcpp</depend><depend>robot_interfaces</depend><depend>geometry_msgs</depend><depend>nav_msgs</depend><exec_depend>rclpy</exec_depend><exec_depend>python3-numpy</exec_depend><test_depend>ament_cmake_gtest</test_depend><export><build_type>ament_cmake</build_type></export></package>

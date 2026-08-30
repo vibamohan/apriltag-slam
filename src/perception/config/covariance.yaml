@@ -1,0 +1,20 @@
+observation_manager:
+  ros__parameters:
+    covariance_model_version: analytic_range_v1
+    translation_sigma_base: 0.02
+    translation_sigma_per_meter: 0.01
+    rotation_sigma_base: 0.03
+    rotation_sigma_per_meter: 0.01
+    # Populated by calibrate_models.py after the diagnosis calibration split is
+    # recorded. Empty arrays select the conservative analytic model above.
+    translation_log_variance_coefficients: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    rotation_log_variance_coefficients: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+
+landmark_health_estimator:
+  ros__parameters:
+    # Keep the normalized candidate floor aligned with the backend. Physical
+    # epoch-reference magnitude and target-local neighbor evidence reject
+    # covariance-amplified noise after candidate construction.
+    residual_threshold: 3.0
+    confirmation_count: 3
+    decision_probability: 0.90

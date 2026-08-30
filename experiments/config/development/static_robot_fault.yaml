@@ -1,0 +1,22 @@
+name: development_static_robot_fault_support
+seed: 20260903
+duration: 40.0
+world: static_world
+split: development
+trajectory_config: trajectory_static_repair.yaml
+camera_noise_stddev: 0.003
+mutation_enabled: true
+event:
+  label: robot_pose_fault
+  time_seconds: 22.0
+  duration_seconds: 8.0
+  odometry_fault: {x_bias: 0.35, y_bias: -0.10, yaw_bias: 0.12}
+expected: {diagnosis: robot_fault, repair: false}
+evaluation:
+  alignment_method: nearest_ground_truth
+  alignment_tolerance_seconds: 0.10
+  minimum_supported_viewpoints: 3
+  minimum_visibility_misses: 2
+  minimum_low_quality_observations: 2
+  minimum_shared_inconsistent_landmarks: 2
+  repair_position_threshold_m: 0.10

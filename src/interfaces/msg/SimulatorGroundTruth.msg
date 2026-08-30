@@ -1,0 +1,19 @@
+# Gazebo-sourced physical state, independent of the SLAM estimate.
+uint32 schema_version
+string world_id
+string scenario_id
+uint64 seed
+builtin_interfaces/Time simulation_time
+geometry_msgs/Pose robot_pose
+geometry_msgs/Pose camera_pose
+bool robot_pose_valid
+int32[] tag_ids
+geometry_msgs/Pose[] tag_poses
+bool[] tag_visible
+string event_type
+builtin_interfaces/Time event_time
+int32 affected_tag_id
+geometry_msgs/Pose old_landmark_pose
+geometry_msgs/Pose new_landmark_pose
+float64[] disturbance_parameters
+bool event_applied

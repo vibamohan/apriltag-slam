@@ -1,0 +1,23 @@
+name: development_cluttered_degraded_partial_fix
+seed: 20261022
+duration: 40.0
+world: cluttered_office_world
+split: development
+trajectory_config: trajectory_cluttered_office.yaml
+camera_noise_stddev: 0.008
+mutation_enabled: true
+event:
+  label: degraded
+  time_seconds: 10.0
+  duration_seconds: 8.0
+  entity_name: occluder
+  affected_tag_id: 0
+  old_pose_xyz_rpy: [1.5, 2.5, 1.1, 1.5708, 0.0, -0.4]
+  new_pose_xyz_rpy: [1.5, 2.5, 1.1, 1.5708, 0.0, -0.4]
+  entity_pose_xyz_rpy: [1.4, 2.42, 1.1, 0.0, 0.0, -0.4]
+expected: {diagnosis: occluded_or_degraded, repair: false}
+evaluation:
+  alignment_method: nearest_ground_truth
+  alignment_tolerance_seconds: 0.10
+  minimum_supported_viewpoints: 3
+  repair_position_threshold_m: 0.10

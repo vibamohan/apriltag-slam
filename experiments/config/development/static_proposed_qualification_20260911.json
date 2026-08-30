@@ -1,0 +1,43 @@
+{
+  "schema_version": 2,
+  "name": "static_proposed_qualification_20260911",
+  "duration_seconds": 40.0,
+  "topics": [
+    "/camera/image_raw", "/camera/camera_info", "/imu/data", "/raw_odom",
+    "/trajectory_command", "/odom", "/map_odom", "/ground_truth/odom",
+    "/tf", "/tf_static", "/tag_detections", "/landmark_observations",
+    "/simulator_ground_truth", "/visibility_expectations", "/graph_diagnostics",
+    "/landmark_health", "/repair_proposals", "/repair_status"
+  ],
+  "required_topics": [
+    "/camera/image_raw", "/camera/camera_info", "/imu/data", "/raw_odom",
+    "/trajectory_command", "/odom", "/map_odom", "/ground_truth/odom",
+    "/landmark_observations", "/simulator_ground_truth", "/graph_diagnostics",
+    "/landmark_health"
+  ],
+  "trials": [{
+    "id": "static_displaced_landmark_repair",
+    "world": "static_world",
+    "seed": 20260911,
+    "condition": "static_displaced_landmark_repair",
+    "split": "train",
+    "camera_noise_stddev": 0.003,
+    "mutation_enabled": true,
+    "repair_strategy": "new_landmark_epoch",
+    "repair_region_policy": "connected_poses",
+    "event": {
+      "label": "translated", "time_seconds": 22.0, "entity_name": "tag_0",
+      "affected_tag_id": 0,
+      "old_pose_xyz_rpy": [1.57, 2.32, 1.0, 1.5708, 0.0, -0.594],
+      "new_pose_xyz_rpy": [1.57, 2.52, 1.0, 1.5708, 0.0, -0.594]
+    },
+    "expected": {"diagnosis": "moved", "repair": true},
+    "trajectory_config": "trajectory_static_repair.yaml",
+    "evaluation": {
+      "alignment_method": "nearest_ground_truth",
+      "alignment_tolerance_seconds": 0.1,
+      "minimum_supported_viewpoints": 3,
+      "repair_position_threshold_m": 0.1
+    }
+  }]
+}

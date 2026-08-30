@@ -1,0 +1,21 @@
+/log/
+
+# ROS 2 / colcon build products
+build/
+install/
+log/
+build-homebrew/
+
+# Local dependency environments and Python caches
+.pixi/
+.deps/
+__pycache__/
+*.py[cod]
+results/
+/exports/
+/datasets/
+.pytest_cache/
+.tmp/
+
+# macOS metadata
+.DS_Store

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "generated_local_date": "2026-08-12",
+  "scope": "development evidence only",
+  "classification": {
+    "moved_supported_recall": 1.0,
+    "moved_supported_count": 8,
+    "moved_total_precommit_count": 10,
+    "median_supported_detection_revisit": 1,
+    "false_moved_alarm_episodes_per_simulated_hour": 0.0,
+    "healthy_false_moved_rate": 0.0,
+    "missing_event_detection": 1.0,
+    "occluded_event_detection": 1.0,
+    "degraded_event_detection": 1.0,
+    "robot_fault_event_detection": 1.0,
+    "event_coverage": 1.0,
+    "gates": {
+      "moved_recall_at_least_0_80": true,
+      "median_detection_revisits_at_most_2": true,
+      "false_moved_alarms_at_most_1_per_hour": true,
+      "healthy_false_moved_at_most_0_05": true,
+      "all_named_event_detection_equals_1": true,
+      "event_coverage_equals_1": true
+    }
+  },
+  "repair": {
+    "moved_repair_success_rate": 1.0,
+    "false_repair_count": 0,
+    "held_out_relative_reduction": 0.875772656827103,
+    "position_error_after_max_m": 0.016926240406211785,
+    "absolute_accuracy_nonworsening_rate": 1.0,
+    "positive_recovery_rate": 1.0,
+    "recovery_relative_improvement": 0.9041407904233778,
+    "localized_graph_fraction": 0.2732732732732733,
+    "gates": {
+      "moved_repair_success_at_least_0_80": true,
+      "zero_false_repairs": true,
+      "held_out_improvement_at_least_0_10": true,
+      "post_error_below_0_10_m": true,
+      "absolute_accuracy_nonworsening_equals_1": true,
+      "positive_recovery_equals_1": true
+    }
+  },
+  "evidence": {
+    "moved_and_repair": "results/quick_repair_budget35/static_displaced_landmark_repair",
+    "repair_metrics": "artifacts/quick_repair_budget35/train_repair_metrics.json",
+    "occluded": "results/20260812_100054_custom/runs/development_static_occluded_support",
+    "degraded": "results/20260812_100805_custom/runs/development_static_degraded_support",
+    "missing": "results/20260812_102807_custom/runs/development_corridor_removed_support",
+    "robot_fault": "results/20260812_101310_custom/runs/development_static_robot_fault_support",
+    "append_only_gazebo_log": "notes/gazebo-failure-log.md"
+  },
+  "known_limitations": [
+    "Degraded window precision and recall are 0.3333333333333333 despite event detection 1.0.",
+    "Robot-fault precision is 0.23809523809523808 because graph inconsistency persists after injection ends.",
+    "Missing detection latency is 9.247000000000002 seconds due to the causal nine-miss horizon.",
+    "The repair trajectory preflight has zero commanded-motion samples and therefore no supported stuck-fraction result."
+  ],
+  "passed": true
+}

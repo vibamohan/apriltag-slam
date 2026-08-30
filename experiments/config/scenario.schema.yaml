@@ -1,0 +1,59 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+type: object
+additionalProperties: false
+required: [name, seed, duration, world, event, expected, evaluation]
+properties:
+  name: {type: string, minLength: 1}
+  seed: {type: integer, minimum: 0}
+  duration: {type: number, exclusiveMinimum: 0}
+  world: {type: string, enum: [static_world, corridor_world, cluttered_office_world, open_room_world, noisy_camera_world]}
+  split: {type: string, enum: [development, validation, final]}
+  camera_noise_stddev: {type: number, minimum: 0}
+  mutation_enabled: {type: boolean}
+  repair_strategy: {type: string, enum: [discard_remap, overwrite, global_epoch_optimization, new_landmark_epoch]}
+  repair_region_policy: {type: string, enum: [connected_poses, temporal_window, observation_induced, global_graph]}
+  observation_robust_model: {type: string, enum: [least_squares, huber, dcs, switchable_constraints]}
+  observation_robust_scale: {type: number, exclusiveMinimum: 0}
+  trajectory_config: {type: string, pattern: '^trajectory_[a-z0-9_]+\.yaml$'}
+  simulation_real_time_factor: {type: number, exclusiveMinimum: 0, maximum: 1}
+  require_vision_rate: {type: boolean}
+  event:
+    type: object
+    required: [label, time_seconds]
+    properties:
+      label: {type: string, enum: [static, translated, rotated, occluded, degraded, removed, robot_pose_fault]}
+      time_seconds: {type: [number, 'null'], minimum: 0}
+      duration_seconds: {type: number, minimum: 0}
+      entity_name: {type: string}
+      affected_tag_id: {type: integer, minimum: -1}
+      old_pose_xyz_rpy: {type: array, minItems: 6, maxItems: 6, items: {type: number}}
+      new_pose_xyz_rpy: {type: array, minItems: 6, maxItems: 6, items: {type: number}}
+      entity_pose_xyz_rpy: {type: array, minItems: 6, maxItems: 6, items: {type: number}}
+      odometry_fault:
+        type: object
+        additionalProperties: false
+        properties:
+          x_bias: {type: number}
+          y_bias: {type: number}
+          yaw_bias: {type: number}
+  expected:
+    type: object
+    additionalProperties: false
+    required: [diagnosis, repair]
+    properties:
+      diagnosis: {type: string, enum: [healthy, moved, robot_fault, missing, occluded_or_degraded]}
+      repair: {type: boolean}
+  evaluation:
+    type: object
+    additionalProperties: false
+    required: [alignment_method, alignment_tolerance_seconds, repair_position_threshold_m]
+    properties:
+      alignment_method: {type: string, enum: [nearest_ground_truth]}
+      alignment_tolerance_seconds: {type: number, exclusiveMinimum: 0}
+      minimum_supported_viewpoints: {type: integer, minimum: 1}
+      minimum_visibility_misses: {type: integer, minimum: 1}
+      minimum_low_quality_observations: {type: integer, minimum: 1}
+      minimum_shared_inconsistent_landmarks: {type: integer, minimum: 1}
+      repair_position_threshold_m: {type: number, exclusiveMinimum: 0}
+      repair_rotation_threshold_rad: {type: number, exclusiveMinimum: 0}
+      minimum_post_repair_samples: {type: integer, minimum: 2}

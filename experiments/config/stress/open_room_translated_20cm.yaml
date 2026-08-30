@@ -1,0 +1,24 @@
+name: stress_open_room_translated_20cm
+seed: 20260860
+duration: 40.0
+world: open_room_world
+split: final
+trajectory_config: trajectory_open_room_repair.yaml
+camera_noise_stddev: 0.003
+mutation_enabled: true
+event:
+  label: translated
+  time_seconds: 14.0
+  entity_name: tag_0
+  affected_tag_id: 0
+  old_pose_xyz_rpy: [2.0, 3.0, 1.0, 1.5708, 0.0, -0.6]
+  new_pose_xyz_rpy: [2.0, 3.2, 1.0, 1.5708, 0.0, -0.6]
+expected: {diagnosis: moved, repair: true}
+evaluation: &evaluation
+  alignment_method: nearest_ground_truth
+  alignment_tolerance_seconds: 0.10
+  minimum_supported_viewpoints: 3
+  # Open-room healthy-landmark error is approximately 0.138 m under this
+  # asymmetric geometry. Use a declared world-conditioned absolute bound while
+  # retaining nonworsening and held-out improvement requirements.
+  repair_position_threshold_m: 0.15

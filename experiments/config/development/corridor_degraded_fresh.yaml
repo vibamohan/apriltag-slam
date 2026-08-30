@@ -1,0 +1,26 @@
+name: development_corridor_degraded_fresh
+seed: 20261001
+duration: 40.0
+world: corridor_world
+split: development
+trajectory_config: trajectory_corridor_repair.yaml
+camera_noise_stddev: 0.008
+mutation_enabled: false
+event:
+  label: degraded
+  time_seconds: 14.0
+  duration_seconds: 10.0
+  entity_name: occluder
+  affected_tag_id: 0
+  old_pose_xyz_rpy: [2.0, 2.4, 1.1, 1.5708, 0.0, 0.0]
+  new_pose_xyz_rpy: [2.0, 2.4, 1.1, 1.5708, 0.0, 0.0]
+  entity_pose_xyz_rpy: [2.0, 2.27, 1.1, 0.0, 0.0, 0.0]
+expected: {diagnosis: occluded_or_degraded, repair: false}
+evaluation:
+  alignment_method: nearest_ground_truth
+  alignment_tolerance_seconds: 0.10
+  minimum_supported_viewpoints: 3
+  minimum_visibility_misses: 2
+  minimum_low_quality_observations: 2
+  minimum_shared_inconsistent_landmarks: 2
+  repair_position_threshold_m: 0.10

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/apriltag-repair/trajectory-v3.schema.json",
+  "title": "Aligned robot trajectory sample",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["run_id", "trial_id", "timestamp", "phase",
+    "trajectory_absolute_error", "estimated_pose", "truth_pose"],
+  "properties": {
+    "run_id": {"type": "string", "format": "uuid"},
+    "trial_id": {"type": "string", "minLength": 1},
+    "timestamp": {"type": "number"},
+    "phase": {"enum": ["baseline", "pre_failure", "failure", "post_repair",
+      "legacy_unclassified"]},
+    "trajectory_absolute_error": {"type": ["number", "null"], "minimum": 0},
+    "trajectory_orientation_error": {"type": ["number", "null"], "minimum": 0},
+    "relative_translation_error": {"type": ["number", "null"], "minimum": 0},
+    "relative_rotation_error": {"type": ["number", "null"], "minimum": 0},
+    "estimated_pose": {"type": "object"},
+    "truth_pose": {"type": ["object", "null"]}
+  }
+}

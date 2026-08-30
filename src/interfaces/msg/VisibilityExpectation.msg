@@ -1,0 +1,10 @@
+uint32 schema_version
+string run_id
+int32 landmark_id
+bool observation_expected
+float64 predicted_range
+float64 predicted_incidence_angle
+float64 predicted_projected_area
+uint64 robot_pose_index
+uint64 map_version
+builtin_interfaces/Time timestamp

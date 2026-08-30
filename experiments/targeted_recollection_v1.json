@@ -1,0 +1,980 @@
+{
+  "schema_version": 2,
+  "name": "targeted_recollection_v1",
+  "duration_seconds": 18.0,
+  "topics": [
+    "/clock",
+    "/camera/image_raw",
+    "/camera/camera_info",
+    "/imu/data",
+    "/raw_odom",
+    "/odom",
+    "/map_odom",
+    "/ground_truth/odom",
+    "/tf",
+    "/tf_static",
+    "/tag_detections",
+    "/landmark_observations",
+    "/simulator_ground_truth",
+    "/visibility_expectations",
+    "/graph_diagnostics",
+    "/landmark_health",
+    "/repair_proposals",
+    "/repair_status"
+  ],
+  "required_topics": [
+    "/clock",
+    "/camera/image_raw",
+    "/camera/camera_info",
+    "/imu/data",
+    "/raw_odom",
+    "/odom",
+    "/ground_truth/odom",
+    "/tf",
+    "/tf_static",
+    "/simulator_ground_truth",
+    "/visibility_expectations",
+    "/landmark_health"
+  ],
+  "trials": [
+    {
+      "id": "targeted_static_missing_0",
+      "world": "static_world",
+      "seed": 51000,
+      "condition": "targeted_tag2_missing_0",
+      "split": "train",
+      "trajectory_config": "trajectory_static_repair.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 0,
+      "mutation_enabled": false,
+      "event": {
+        "label": "removed",
+        "time_seconds": 0.0,
+        "entity_name": "tag_2",
+        "affected_tag_id": 2,
+        "old_pose_xyz_rpy": [
+          2.7,
+          3.3,
+          1.2,
+          1.5708,
+          0.0,
+          -0.594
+        ],
+        "new_pose_xyz_rpy": [
+          2.7,
+          3.3,
+          1.2,
+          1.5708,
+          0.0,
+          -0.594
+        ]
+      },
+      "expected": {
+        "diagnosis": "missing",
+        "repair": false
+      }
+    },
+    {
+      "id": "targeted_static_occluded_0",
+      "world": "static_world",
+      "seed": 51100,
+      "condition": "targeted_tag2_occluded_0",
+      "split": "train",
+      "trajectory_config": "trajectory_static_repair.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 0,
+      "mutation_enabled": false,
+      "event": {
+        "label": "occluded",
+        "time_seconds": 0.0,
+        "entity_name": "occluder",
+        "affected_tag_id": 2,
+        "old_pose_xyz_rpy": [
+          2.7,
+          3.3,
+          1.2,
+          1.5708,
+          0.0,
+          -0.594
+        ],
+        "new_pose_xyz_rpy": [
+          2.7,
+          3.3,
+          1.2,
+          1.5708,
+          0.0,
+          -0.594
+        ],
+        "duration_seconds": 30.0,
+        "entity_pose_xyz_rpy": [
+          2.7,
+          3.05,
+          1.2,
+          0.0,
+          0.0,
+          -0.594
+        ]
+      },
+      "expected": {
+        "diagnosis": "occluded_or_degraded",
+        "repair": false
+      }
+    },
+    {
+      "id": "targeted_static_occluded_1",
+      "world": "static_world",
+      "seed": 51101,
+      "condition": "targeted_tag2_occluded_1",
+      "split": "train",
+      "trajectory_config": "trajectory_static_repair.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 0,
+      "mutation_enabled": false,
+      "event": {
+        "label": "occluded",
+        "time_seconds": 0.0,
+        "entity_name": "occluder",
+        "affected_tag_id": 2,
+        "old_pose_xyz_rpy": [
+          2.7,
+          3.3,
+          1.2,
+          1.5708,
+          0.0,
+          -0.594
+        ],
+        "new_pose_xyz_rpy": [
+          2.7,
+          3.3,
+          1.2,
+          1.5708,
+          0.0,
+          -0.594
+        ],
+        "duration_seconds": 30.0,
+        "entity_pose_xyz_rpy": [
+          2.7,
+          3.05,
+          1.2,
+          0.0,
+          0.0,
+          -0.594
+        ]
+      },
+      "expected": {
+        "diagnosis": "occluded_or_degraded",
+        "repair": false
+      }
+    },
+    {
+      "id": "targeted_static_occluded_2",
+      "world": "static_world",
+      "seed": 51102,
+      "condition": "targeted_tag2_occluded_2",
+      "split": "train",
+      "trajectory_config": "trajectory_static_repair.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 0,
+      "mutation_enabled": false,
+      "event": {
+        "label": "occluded",
+        "time_seconds": 0.0,
+        "entity_name": "occluder",
+        "affected_tag_id": 2,
+        "old_pose_xyz_rpy": [
+          2.7,
+          3.3,
+          1.2,
+          1.5708,
+          0.0,
+          -0.594
+        ],
+        "new_pose_xyz_rpy": [
+          2.7,
+          3.3,
+          1.2,
+          1.5708,
+          0.0,
+          -0.594
+        ],
+        "duration_seconds": 30.0,
+        "entity_pose_xyz_rpy": [
+          2.7,
+          3.05,
+          1.2,
+          0.0,
+          0.0,
+          -0.594
+        ]
+      },
+      "expected": {
+        "diagnosis": "occluded_or_degraded",
+        "repair": false
+      }
+    },
+    {
+      "id": "targeted_static_degraded_0",
+      "world": "static_world",
+      "seed": 51200,
+      "condition": "targeted_tag2_degraded_0",
+      "split": "train",
+      "trajectory_config": "trajectory_static_repair.yaml",
+      "camera_noise_stddev": 0.02,
+      "event_warmup_observations": 0,
+      "mutation_enabled": false,
+      "event": {
+        "label": "degraded",
+        "time_seconds": 0.0,
+        "entity_name": "occluder",
+        "affected_tag_id": 2,
+        "old_pose_xyz_rpy": [
+          2.7,
+          3.3,
+          1.2,
+          1.5708,
+          0.0,
+          -0.594
+        ],
+        "new_pose_xyz_rpy": [
+          2.7,
+          3.3,
+          1.2,
+          1.5708,
+          0.0,
+          -0.594
+        ],
+        "duration_seconds": 30.0,
+        "entity_pose_xyz_rpy": [
+          2.7,
+          3.05,
+          1.2,
+          0.0,
+          0.0,
+          -0.594
+        ]
+      },
+      "expected": {
+        "diagnosis": "occluded_or_degraded",
+        "repair": false
+      }
+    },
+    {
+      "id": "targeted_static_degraded_1",
+      "world": "static_world",
+      "seed": 51201,
+      "condition": "targeted_tag2_degraded_1",
+      "split": "train",
+      "trajectory_config": "trajectory_static_repair.yaml",
+      "camera_noise_stddev": 0.02,
+      "event_warmup_observations": 0,
+      "mutation_enabled": false,
+      "event": {
+        "label": "degraded",
+        "time_seconds": 0.0,
+        "entity_name": "occluder",
+        "affected_tag_id": 2,
+        "old_pose_xyz_rpy": [
+          2.7,
+          3.3,
+          1.2,
+          1.5708,
+          0.0,
+          -0.594
+        ],
+        "new_pose_xyz_rpy": [
+          2.7,
+          3.3,
+          1.2,
+          1.5708,
+          0.0,
+          -0.594
+        ],
+        "duration_seconds": 30.0,
+        "entity_pose_xyz_rpy": [
+          2.7,
+          3.05,
+          1.2,
+          0.0,
+          0.0,
+          -0.594
+        ]
+      },
+      "expected": {
+        "diagnosis": "occluded_or_degraded",
+        "repair": false
+      }
+    },
+    {
+      "id": "targeted_static_degraded_2",
+      "world": "static_world",
+      "seed": 51202,
+      "condition": "targeted_tag2_degraded_2",
+      "split": "train",
+      "trajectory_config": "trajectory_static_repair.yaml",
+      "camera_noise_stddev": 0.02,
+      "event_warmup_observations": 0,
+      "mutation_enabled": false,
+      "event": {
+        "label": "degraded",
+        "time_seconds": 0.0,
+        "entity_name": "occluder",
+        "affected_tag_id": 2,
+        "old_pose_xyz_rpy": [
+          2.7,
+          3.3,
+          1.2,
+          1.5708,
+          0.0,
+          -0.594
+        ],
+        "new_pose_xyz_rpy": [
+          2.7,
+          3.3,
+          1.2,
+          1.5708,
+          0.0,
+          -0.594
+        ],
+        "duration_seconds": 30.0,
+        "entity_pose_xyz_rpy": [
+          2.7,
+          3.05,
+          1.2,
+          0.0,
+          0.0,
+          -0.594
+        ]
+      },
+      "expected": {
+        "diagnosis": "occluded_or_degraded",
+        "repair": false
+      }
+    },
+    {
+      "id": "targeted_corridor_missing_0",
+      "world": "corridor_world",
+      "seed": 52000,
+      "condition": "targeted_tag2_missing_0",
+      "split": "train",
+      "trajectory_config": "trajectory_corridor_repair.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 0,
+      "mutation_enabled": false,
+      "event": {
+        "label": "removed",
+        "time_seconds": 0.0,
+        "entity_name": "tag_2",
+        "affected_tag_id": 2,
+        "old_pose_xyz_rpy": [
+          2.6,
+          2.4,
+          1.0,
+          1.5708,
+          0.0,
+          0.0
+        ],
+        "new_pose_xyz_rpy": [
+          2.6,
+          2.4,
+          1.0,
+          1.5708,
+          0.0,
+          0.0
+        ]
+      },
+      "expected": {
+        "diagnosis": "missing",
+        "repair": false
+      }
+    },
+    {
+      "id": "targeted_corridor_occluded_0",
+      "world": "corridor_world",
+      "seed": 52100,
+      "condition": "targeted_tag2_occluded_0",
+      "split": "train",
+      "trajectory_config": "trajectory_corridor_repair.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 0,
+      "mutation_enabled": false,
+      "event": {
+        "label": "occluded",
+        "time_seconds": 0.0,
+        "entity_name": "occluder",
+        "affected_tag_id": 2,
+        "old_pose_xyz_rpy": [
+          2.6,
+          2.4,
+          1.0,
+          1.5708,
+          0.0,
+          0.0
+        ],
+        "new_pose_xyz_rpy": [
+          2.6,
+          2.4,
+          1.0,
+          1.5708,
+          0.0,
+          0.0
+        ],
+        "duration_seconds": 30.0,
+        "entity_pose_xyz_rpy": [
+          2.6,
+          2.15,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "expected": {
+        "diagnosis": "occluded_or_degraded",
+        "repair": false
+      }
+    },
+    {
+      "id": "targeted_corridor_occluded_1",
+      "world": "corridor_world",
+      "seed": 52101,
+      "condition": "targeted_tag2_occluded_1",
+      "split": "train",
+      "trajectory_config": "trajectory_corridor_repair.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 0,
+      "mutation_enabled": false,
+      "event": {
+        "label": "occluded",
+        "time_seconds": 0.0,
+        "entity_name": "occluder",
+        "affected_tag_id": 2,
+        "old_pose_xyz_rpy": [
+          2.6,
+          2.4,
+          1.0,
+          1.5708,
+          0.0,
+          0.0
+        ],
+        "new_pose_xyz_rpy": [
+          2.6,
+          2.4,
+          1.0,
+          1.5708,
+          0.0,
+          0.0
+        ],
+        "duration_seconds": 30.0,
+        "entity_pose_xyz_rpy": [
+          2.6,
+          2.15,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "expected": {
+        "diagnosis": "occluded_or_degraded",
+        "repair": false
+      }
+    },
+    {
+      "id": "targeted_corridor_occluded_2",
+      "world": "corridor_world",
+      "seed": 52102,
+      "condition": "targeted_tag2_occluded_2",
+      "split": "train",
+      "trajectory_config": "trajectory_corridor_repair.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 0,
+      "mutation_enabled": false,
+      "event": {
+        "label": "occluded",
+        "time_seconds": 0.0,
+        "entity_name": "occluder",
+        "affected_tag_id": 2,
+        "old_pose_xyz_rpy": [
+          2.6,
+          2.4,
+          1.0,
+          1.5708,
+          0.0,
+          0.0
+        ],
+        "new_pose_xyz_rpy": [
+          2.6,
+          2.4,
+          1.0,
+          1.5708,
+          0.0,
+          0.0
+        ],
+        "duration_seconds": 30.0,
+        "entity_pose_xyz_rpy": [
+          2.6,
+          2.15,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "expected": {
+        "diagnosis": "occluded_or_degraded",
+        "repair": false
+      }
+    },
+    {
+      "id": "targeted_corridor_degraded_0",
+      "world": "corridor_world",
+      "seed": 52200,
+      "condition": "targeted_tag2_degraded_0",
+      "split": "train",
+      "trajectory_config": "trajectory_corridor_repair.yaml",
+      "camera_noise_stddev": 0.02,
+      "event_warmup_observations": 0,
+      "mutation_enabled": false,
+      "event": {
+        "label": "degraded",
+        "time_seconds": 0.0,
+        "entity_name": "occluder",
+        "affected_tag_id": 2,
+        "old_pose_xyz_rpy": [
+          2.6,
+          2.4,
+          1.0,
+          1.5708,
+          0.0,
+          0.0
+        ],
+        "new_pose_xyz_rpy": [
+          2.6,
+          2.4,
+          1.0,
+          1.5708,
+          0.0,
+          0.0
+        ],
+        "duration_seconds": 30.0,
+        "entity_pose_xyz_rpy": [
+          2.6,
+          2.15,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "expected": {
+        "diagnosis": "occluded_or_degraded",
+        "repair": false
+      }
+    },
+    {
+      "id": "targeted_corridor_degraded_1",
+      "world": "corridor_world",
+      "seed": 52201,
+      "condition": "targeted_tag2_degraded_1",
+      "split": "train",
+      "trajectory_config": "trajectory_corridor_repair.yaml",
+      "camera_noise_stddev": 0.02,
+      "event_warmup_observations": 0,
+      "mutation_enabled": false,
+      "event": {
+        "label": "degraded",
+        "time_seconds": 0.0,
+        "entity_name": "occluder",
+        "affected_tag_id": 2,
+        "old_pose_xyz_rpy": [
+          2.6,
+          2.4,
+          1.0,
+          1.5708,
+          0.0,
+          0.0
+        ],
+        "new_pose_xyz_rpy": [
+          2.6,
+          2.4,
+          1.0,
+          1.5708,
+          0.0,
+          0.0
+        ],
+        "duration_seconds": 30.0,
+        "entity_pose_xyz_rpy": [
+          2.6,
+          2.15,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "expected": {
+        "diagnosis": "occluded_or_degraded",
+        "repair": false
+      }
+    },
+    {
+      "id": "targeted_corridor_degraded_2",
+      "world": "corridor_world",
+      "seed": 52202,
+      "condition": "targeted_tag2_degraded_2",
+      "split": "train",
+      "trajectory_config": "trajectory_corridor_repair.yaml",
+      "camera_noise_stddev": 0.02,
+      "event_warmup_observations": 0,
+      "mutation_enabled": false,
+      "event": {
+        "label": "degraded",
+        "time_seconds": 0.0,
+        "entity_name": "occluder",
+        "affected_tag_id": 2,
+        "old_pose_xyz_rpy": [
+          2.6,
+          2.4,
+          1.0,
+          1.5708,
+          0.0,
+          0.0
+        ],
+        "new_pose_xyz_rpy": [
+          2.6,
+          2.4,
+          1.0,
+          1.5708,
+          0.0,
+          0.0
+        ],
+        "duration_seconds": 30.0,
+        "entity_pose_xyz_rpy": [
+          2.6,
+          2.15,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "expected": {
+        "diagnosis": "occluded_or_degraded",
+        "repair": false
+      }
+    },
+    {
+      "id": "targeted_cluttered_office_missing_0",
+      "world": "cluttered_office_world",
+      "seed": 53000,
+      "condition": "targeted_tag2_missing_0",
+      "split": "validation",
+      "trajectory_config": "trajectory_cluttered_office.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 0,
+      "mutation_enabled": false,
+      "event": {
+        "label": "removed",
+        "time_seconds": 0.0,
+        "entity_name": "tag_2",
+        "affected_tag_id": 2,
+        "old_pose_xyz_rpy": [
+          2.25,
+          2.9,
+          1.0,
+          1.5708,
+          0.0,
+          -0.2
+        ],
+        "new_pose_xyz_rpy": [
+          2.25,
+          2.9,
+          1.0,
+          1.5708,
+          0.0,
+          -0.2
+        ]
+      },
+      "expected": {
+        "diagnosis": "missing",
+        "repair": false
+      }
+    },
+    {
+      "id": "targeted_cluttered_office_occluded_0",
+      "world": "cluttered_office_world",
+      "seed": 53100,
+      "condition": "targeted_tag2_occluded_0",
+      "split": "validation",
+      "trajectory_config": "trajectory_cluttered_office.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 0,
+      "mutation_enabled": false,
+      "event": {
+        "label": "occluded",
+        "time_seconds": 0.0,
+        "entity_name": "occluder",
+        "affected_tag_id": 2,
+        "old_pose_xyz_rpy": [
+          2.25,
+          2.9,
+          1.0,
+          1.5708,
+          0.0,
+          -0.2
+        ],
+        "new_pose_xyz_rpy": [
+          2.25,
+          2.9,
+          1.0,
+          1.5708,
+          0.0,
+          -0.2
+        ],
+        "duration_seconds": 30.0,
+        "entity_pose_xyz_rpy": [
+          2.25,
+          2.65,
+          1.0,
+          0.0,
+          0.0,
+          -0.2
+        ]
+      },
+      "expected": {
+        "diagnosis": "occluded_or_degraded",
+        "repair": false
+      }
+    },
+    {
+      "id": "targeted_cluttered_office_occluded_1",
+      "world": "cluttered_office_world",
+      "seed": 53101,
+      "condition": "targeted_tag2_occluded_1",
+      "split": "validation",
+      "trajectory_config": "trajectory_cluttered_office.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 0,
+      "mutation_enabled": false,
+      "event": {
+        "label": "occluded",
+        "time_seconds": 0.0,
+        "entity_name": "occluder",
+        "affected_tag_id": 2,
+        "old_pose_xyz_rpy": [
+          2.25,
+          2.9,
+          1.0,
+          1.5708,
+          0.0,
+          -0.2
+        ],
+        "new_pose_xyz_rpy": [
+          2.25,
+          2.9,
+          1.0,
+          1.5708,
+          0.0,
+          -0.2
+        ],
+        "duration_seconds": 30.0,
+        "entity_pose_xyz_rpy": [
+          2.25,
+          2.65,
+          1.0,
+          0.0,
+          0.0,
+          -0.2
+        ]
+      },
+      "expected": {
+        "diagnosis": "occluded_or_degraded",
+        "repair": false
+      }
+    },
+    {
+      "id": "targeted_cluttered_office_occluded_2",
+      "world": "cluttered_office_world",
+      "seed": 53102,
+      "condition": "targeted_tag2_occluded_2",
+      "split": "validation",
+      "trajectory_config": "trajectory_cluttered_office.yaml",
+      "camera_noise_stddev": 0.003,
+      "event_warmup_observations": 0,
+      "mutation_enabled": false,
+      "event": {
+        "label": "occluded",
+        "time_seconds": 0.0,
+        "entity_name": "occluder",
+        "affected_tag_id": 2,
+        "old_pose_xyz_rpy": [
+          2.25,
+          2.9,
+          1.0,
+          1.5708,
+          0.0,
+          -0.2
+        ],
+        "new_pose_xyz_rpy": [
+          2.25,
+          2.9,
+          1.0,
+          1.5708,
+          0.0,
+          -0.2
+        ],
+        "duration_seconds": 30.0,
+        "entity_pose_xyz_rpy": [
+          2.25,
+          2.65,
+          1.0,
+          0.0,
+          0.0,
+          -0.2
+        ]
+      },
+      "expected": {
+        "diagnosis": "occluded_or_degraded",
+        "repair": false
+      }
+    },
+    {
+      "id": "targeted_cluttered_office_degraded_0",
+      "world": "cluttered_office_world",
+      "seed": 53200,
+      "condition": "targeted_tag2_degraded_0",
+      "split": "validation",
+      "trajectory_config": "trajectory_cluttered_office.yaml",
+      "camera_noise_stddev": 0.02,
+      "event_warmup_observations": 0,
+      "mutation_enabled": false,
+      "event": {
+        "label": "degraded",
+        "time_seconds": 0.0,
+        "entity_name": "occluder",
+        "affected_tag_id": 2,
+        "old_pose_xyz_rpy": [
+          2.25,
+          2.9,
+          1.0,
+          1.5708,
+          0.0,
+          -0.2
+        ],
+        "new_pose_xyz_rpy": [
+          2.25,
+          2.9,
+          1.0,
+          1.5708,
+          0.0,
+          -0.2
+        ],
+        "duration_seconds": 30.0,
+        "entity_pose_xyz_rpy": [
+          2.25,
+          2.65,
+          1.0,
+          0.0,
+          0.0,
+          -0.2
+        ]
+      },
+      "expected": {
+        "diagnosis": "occluded_or_degraded",
+        "repair": false
+      }
+    },
+    {
+      "id": "targeted_cluttered_office_degraded_1",
+      "world": "cluttered_office_world",
+      "seed": 53201,
+      "condition": "targeted_tag2_degraded_1",
+      "split": "validation",
+      "trajectory_config": "trajectory_cluttered_office.yaml",
+      "camera_noise_stddev": 0.02,
+      "event_warmup_observations": 0,
+      "mutation_enabled": false,
+      "event": {
+        "label": "degraded",
+        "time_seconds": 0.0,
+        "entity_name": "occluder",
+        "affected_tag_id": 2,
+        "old_pose_xyz_rpy": [
+          2.25,
+          2.9,
+          1.0,
+          1.5708,
+          0.0,
+          -0.2
+        ],
+        "new_pose_xyz_rpy": [
+          2.25,
+          2.9,
+          1.0,
+          1.5708,
+          0.0,
+          -0.2
+        ],
+        "duration_seconds": 30.0,
+        "entity_pose_xyz_rpy": [
+          2.25,
+          2.65,
+          1.0,
+          0.0,
+          0.0,
+          -0.2
+        ]
+      },
+      "expected": {
+        "diagnosis": "occluded_or_degraded",
+        "repair": false
+      }
+    },
+    {
+      "id": "targeted_cluttered_office_degraded_2",
+      "world": "cluttered_office_world",
+      "seed": 53202,
+      "condition": "targeted_tag2_degraded_2",
+      "split": "validation",
+      "trajectory_config": "trajectory_cluttered_office.yaml",
+      "camera_noise_stddev": 0.02,
+      "event_warmup_observations": 0,
+      "mutation_enabled": false,
+      "event": {
+        "label": "degraded",
+        "time_seconds": 0.0,
+        "entity_name": "occluder",
+        "affected_tag_id": 2,
+        "old_pose_xyz_rpy": [
+          2.25,
+          2.9,
+          1.0,
+          1.5708,
+          0.0,
+          -0.2
+        ],
+        "new_pose_xyz_rpy": [
+          2.25,
+          2.9,
+          1.0,
+          1.5708,
+          0.0,
+          -0.2
+        ],
+        "duration_seconds": 30.0,
+        "entity_pose_xyz_rpy": [
+          2.25,
+          2.65,
+          1.0,
+          0.0,
+          0.0,
+          -0.2
+        ]
+      },
+      "expected": {
+        "diagnosis": "occluded_or_degraded",
+        "repair": false
+      }
+    }
+  ]
+}

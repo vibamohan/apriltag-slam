@@ -1,0 +1,14 @@
+trajectory_driver:
+  ros__parameters:
+    use_sim_time: true
+    # Four straights separated by commanded 90-degree in-place turns revisit
+    # the starting pose after sharp heading changes.
+    segment_durations: [2.0, 6.0, 3.142, 6.0, 3.142, 6.0, 3.142,
+                        6.0, 3.142, 2.0]
+    linear_velocities: [0.0, 0.50, 0.0, 0.50, 0.0, 0.50, 0.0,
+                        0.50, 0.0, 0.0]
+    angular_velocities: [0.0, 0.0, 0.50, 0.0, 0.50, 0.0, 0.50,
+                         0.0, 0.50, 0.0]
+    linear_acceleration: 0.35
+    angular_acceleration: 0.75
+    publish_rate: 50.0

@@ -1,0 +1,22 @@
+name: cluttered_displaced_landmark_repair
+seed: 1234
+duration: 40.0
+world: cluttered_office_world
+split: validation
+trajectory_config: trajectory_cluttered_office.yaml
+camera_noise_stddev: 0.003
+mutation_enabled: true
+event:
+  label: translated
+  time_seconds: 10.0
+  entity_name: tag_0
+  affected_tag_id: 0
+  old_pose_xyz_rpy: [1.5, 2.5, 1.1, 1.5708, 0.0, -0.4]
+  new_pose_xyz_rpy: [1.5, 2.7, 1.1, 1.5708, 0.0, -0.4]
+expected:
+  diagnosis: moved
+  repair: true
+evaluation:
+  alignment_method: nearest_ground_truth
+  alignment_tolerance_seconds: 0.10
+  repair_position_threshold_m: 0.10

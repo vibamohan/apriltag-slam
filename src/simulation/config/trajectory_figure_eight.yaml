@@ -1,0 +1,11 @@
+trajectory_driver:
+  ros__parameters:
+    use_sim_time: true
+    # Two complete, opposite 1.6 m-radius circles return through the same
+    # central pose and heading while traversing the room's landmark field.
+    segment_durations: [2.0, 25.133, 0.5, 25.133, 2.0]
+    linear_velocities: [0.0, 0.40, 0.0, 0.40, 0.0]
+    angular_velocities: [0.0, 0.25, 0.0, -0.25, 0.0]
+    linear_acceleration: 0.40
+    angular_acceleration: 0.50
+    publish_rate: 50.0

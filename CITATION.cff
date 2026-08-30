@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using this metadata."
+title: "Graph-aware AprilTag SLAM diagnosis and localized map repair"
+type: software
+authors:
+  - family-names: Mohan
+    given-names: Viba
+repository-code: "https://github.com/vibamohan/localization"
+license: Apache-2.0
+version: 0.1.0
+date-released: 2026-08-21

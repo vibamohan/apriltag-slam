@@ -1,0 +1,14 @@
+trajectory_driver:
+  ros__parameters:
+    use_sim_time: true
+    # Hold the empirically verified initial tag-0 viewpoint through the entire
+    # temporary occlusion and recovery. This keeps the map-frame visibility
+    # prediction inside its frustum gate; the prior approach pose looked toward
+    # the target physically but fell outside that prediction gate. Avoiding a
+    # traversal also prevents unrelated tag-2 geometric repair proposals.
+    segment_durations: [40.0]
+    linear_velocities: [0.0]
+    angular_velocities: [0.0]
+    linear_acceleration: 0.30
+    angular_acceleration: 0.40
+    publish_rate: 50.0

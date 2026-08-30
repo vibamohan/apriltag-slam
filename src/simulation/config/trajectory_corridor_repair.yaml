@@ -1,0 +1,20 @@
+trajectory_driver:
+  ros__parameters:
+    use_sim_time: true
+    # Reuse the measured collision-free tag-0 path, now with both development
+    # anchors bracketing it on the same wall. A short straight post-event move
+    # supplies geometric separation without changing the proven camera bearing.
+    # Continue bounded forward/reverse motion so late diagnoses retain three
+    # independent held-out poses without carrying the target out of view.
+    segment_durations: [3.0, 2.0, 8.0, 5.0, 4.0, 4.0,
+                        3.0, 3.0, 3.0, 3.0, 2.0]
+    linear_velocities: [0.0, 0.0, 0.25, 0.0, 0.0, 0.04,
+                        0.04, -0.04, 0.04, -0.04, 0.04]
+    # Sweep both sides of the nominal bearing after the 22 s mutation. This
+    # reacquires tags whose translated/rotated face left the nominal view,
+    # while the bounded reverse legs keep the scan collision-free.
+    angular_velocities: [0.0, -0.23, 0.0, 0.21, 0.0, 0.0,
+                         0.25, -0.50, 0.50, -0.50, 0.25]
+    linear_acceleration: 0.30
+    angular_acceleration: 0.40
+    publish_rate: 50.0

@@ -1,0 +1,68 @@
+# Runtime thresholds for five-state temporal diagnosis and proposal generation.
+# Values are frozen experiment inputs; comments document causal gate intent.
+landmark_health_estimator:
+  ros__parameters:
+    residual_threshold: 3.0
+    # Four causal updates retain prompt diagnosis while preventing a repair
+    # commit before the evaluator's fifth matched failure-side trajectory pose.
+    # The 2026-08-25 static baseline committed at +0.776 s with only 4/5 poses.
+    confirmation_count: 4
+    decision_probability: 0.90
+    # HMM evidence is consumed at a fixed simulated-time cadence so posterior
+    # dynamics do not depend on renderer or transport frame rate.
+    evidence_update_period: 0.10
+    # Six observations are the planner's minimum: three retained fit factors
+    # plus three spatially distinct held-out viewpoints. Safety is inferred
+    # from explicit held-out and anchor gates, not a redundant larger count.
+    minimum_repair_observations: 6
+    minimum_moved_viewpoints: 3
+    # One displaced target can make one co-visible anchor inconsistent through
+    # shared robot poses. Accept that ambiguous case only when independent
+    # target-pose hypotheses remain tightly coherent; propagated anchor errors
+    # have higher scatter on the development traces.
+    maximum_single_neighbor_candidate_dispersion: 0.030
+    minimum_moved_candidate_dispersion: 0.002
+    # The smallest qualification mutations are 0.10 m and 10 degrees. These
+    # floors reject the largest measured healthy high-noise displacement while
+    # retaining the independently reconstructed qualification mutations.
+    minimum_moved_translation: 0.035
+    minimum_moved_rotation: 0.150
+    minimum_repair_translation: 0.09
+    minimum_repair_rotation: 0.15
+    candidate_dominance_ratio: 1.15
+    candidate_rotation_dominance_ratio: 1.50
+    # Comparable candidate motion at another landmark indicates graph-wide
+    # pose drift. Keep enough simulated-time history to bridge alternating
+    # visibility without making the decision host-rate dependent.
+    candidate_peer_memory_seconds: 3.0
+    # Latch only after one more causal sample than proposal confirmation; a
+    # latch remains active until repair advances the map version.
+    moved_latch_confirmation_count: 4
+    maximum_unconfirmed_repair_neighbor_inconsistency: 0.10
+    stable_candidate_window: 15
+    stable_candidate_confirmation_count: 10
+    maximum_stable_candidate_spread: 0.005
+    minimum_stable_candidate_translation: 0.010
+    minimum_stable_candidate_rotation: 0.020
+    maximum_target_local_neighbor_inconsistency: 0.725
+    single_neighbor_residual_threshold: 5.0
+    incoherent_candidate_residual_threshold: 22.0
+    # Frozen Q9 evidence separates moved targets (<0.725) from supported
+    # robot-pose faults (745/747 rows >=0.75). Require genuinely distributed
+    # inconsistency instead of suppressing target-local evidence by run history.
+    minimum_robot_fault_neighbor_inconsistency: 0.75
+    minimum_robot_fault_neighbors: 2
+    robot_fault_consensus_window_seconds: 0.2
+    # Repeated expected misses first represent a transient visibility failure.
+    # Only a longer absence is classified as permanent removal.
+    # Six misses reject the five-sample renderer dropouts seen on healthy tags.
+    # Twelve misses exceed the active ten-second temporary-event horizon while
+    # remaining reachable in persistent-removal runs.
+    miss_confirmation_count: 6
+    # A committed epoch has already passed held-out reprojection validation.
+    # Give it a bounded initialization horizon for the first new observation;
+    # any observation ends this special grace immediately.
+    post_repair_miss_grace_seconds: 10.0
+    missing_persistence_count: 12
+    # Backtrack one healthy-labeled sample only when moved belief is already rising.
+    repair_boundary_moved_probability: 0.10

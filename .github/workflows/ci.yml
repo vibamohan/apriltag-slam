@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  ros-workspace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build reproducible ROS environment
+        run: docker build -t localization-ci .
+      - name: Build workspace
+        run: >-
+          docker run --rm -v "$PWD:/workspace" localization-ci
+          bash -lc "source /opt/ros/lyrical/setup.bash && ./scripts/workspace.bash build"
+      - name: Run software tests
+        run: >-
+          docker run --rm -v "$PWD:/workspace" localization-ci
+          bash -lc "source /opt/ros/lyrical/setup.bash && source install/setup.bash && ./scripts/workspace.bash test"

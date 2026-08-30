@@ -1,0 +1,11 @@
+trajectory_driver:
+  ros__parameters:
+    use_sim_time: true
+    # Settle, straight, left arc, settle, right arc, final stop.
+    # Ten seconds lets Gazebo and rosbag settle before motion.
+    segment_durations: [10.0, 6.0, 3.0, 1.5, 6.0, 2.0]
+    linear_velocities: [0.0, 0.65, 0.35, 0.0, 0.60, 0.0]
+    angular_velocities: [0.0, 0.0, 0.55, 0.0, -0.42, 0.0]
+    linear_acceleration: 0.65
+    angular_acceleration: 1.0
+    publish_rate: 50.0

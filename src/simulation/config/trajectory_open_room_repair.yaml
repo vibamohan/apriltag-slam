@@ -1,0 +1,13 @@
+trajectory_driver:
+  ros__parameters:
+    use_sim_time: true
+    # Stage toward tags 0-2, collect a shallow arc, then turn clockwise and
+    # translate through a second tag-0 baseline after the warmup-delayed event.
+    # The final counter-turn keeps the target and two anchors observable rather
+    # than ending the experiment while facing away from the affected tag.
+    segment_durations: [6.0, 2.0, 6.0, 4.0, 4.0, 4.0, 4.0, 5.0, 3.0, 2.0]
+    linear_velocities: [0.0, 0.0, 0.20, 0.16, 0.14, 0.10, 0.0, 0.12, 0.0, 0.0]
+    angular_velocities: [0.0, 0.30, 0.0, 0.04, -0.04, 0.0, -0.25, 0.0, 0.12, 0.0]
+    linear_acceleration: 0.30
+    angular_acceleration: 0.40
+    publish_rate: 50.0

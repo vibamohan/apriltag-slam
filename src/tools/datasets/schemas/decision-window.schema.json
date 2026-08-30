@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/apriltag-repair/decision-window-v2.schema.json",
+  "title": "Diagnosis decision window v2",
+  "type": "object", "additionalProperties": true,
+  "required": ["schema_version", "record_type", "run_id", "trial_id", "timestamp", "landmark_id", "snapshot_id", "map_version"],
+  "properties": {
+    "schema_version": {"enum": [2, 3]}, "record_type": {"const": "decision_window"},
+    "run_id": {"type": "string", "format": "uuid"}, "trial_id": {"type": "string", "minLength": 1},
+    "timestamp": {"type": "number"}, "landmark_id": {"type": "integer"},
+    "snapshot_id": {"type": "integer", "minimum": 0}, "map_version": {"type": "integer", "minimum": 0}
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/apriltag-repair/observation-v2.schema.json",
+  "title": "Normalized landmark observation v2",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["schema_version", "record_type", "run_id", "trial_id", "timestamp", "observation_id", "landmark_id", "map_version"],
+  "properties": {
+    "schema_version": {"enum": [2, 3]}, "record_type": {"const": "observation"},
+    "run_id": {"type": "string", "format": "uuid"}, "trial_id": {"type": "string", "minLength": 1},
+    "timestamp": {"type": "number"}, "observation_id": {"type": "string", "minLength": 1},
+    "landmark_id": {"type": "integer"}, "map_version": {"type": "integer", "minimum": 0}
+  }
+}

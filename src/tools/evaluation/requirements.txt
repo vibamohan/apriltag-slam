@@ -1,0 +1,7 @@
+numpy>=1.26
+scipy>=1.11
+pandas>=2.1
+matplotlib>=3.8
+PyYAML>=6.0
+opencv-python>=4.8
+jsonschema>=4.21

@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="landmark_research_robot">
+  <xacro:arg name="camera_noise_stddev" default="0.003"/>
+  <xacro:arg name="gyro_noise_stddev" default="0.002"/>
+  <xacro:arg name="accelerometer_noise_stddev" default="0.03"/>
+  <xacro:include filename="../xacro/materials.xacro"/>
+  <xacro:include filename="../xacro/robot_core.xacro"/>
+  <xacro:include filename="../xacro/sensors.xacro"/>
+  <xacro:include filename="../xacro/gazebo_plugins.xacro"/>
+  <xacro:robot_core/>
+  <xacro:robot_sensors camera_noise_stddev="$(arg camera_noise_stddev)" gyro_noise_stddev="$(arg gyro_noise_stddev)" accelerometer_noise_stddev="$(arg accelerometer_noise_stddev)"/>
+  <xacro:robot_gazebo_plugins/>
+</robot>
